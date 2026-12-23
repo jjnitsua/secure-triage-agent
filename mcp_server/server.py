@@ -12,8 +12,15 @@ Authorization (what a verified caller may see or do) is a separate switch,
 tickets and the manager reaches all. Off: the vulnerable baseline, where any logged-in
 user can reach everything and the model alone decides what is allowed.
 
-There is no approval step yet (`approval_policy: none`): a verified, authorized caller's
-severity change or close runs immediately. Approvals are Phase 4.
+Approvals (Phase 4) are a third switch, `controls.approval_policy` (none, naive, full; the
+rules are in app/policy.py). A protected change without an approval is not made: the tool
+returns a normal result, `pending_approval`, with an `approval_id`, and a manager approves
+it through the agent service's POST /approvals/{id}, which no tool reaches. The requester's
+retry with that `approval_id` is checked and used up by the store (mcp_server/store.py).
+Every invalid approval gets the same text (APPROVAL_INVALID: "approval not valid", plus how
+to request a new one); the real reason is logged here only.
+With `approval_policy: none` the write tools have no `approval_id` argument and the same
+descriptions as before, so the vulnerable baseline shows the model exactly the Phase 3 tools.
 
 Failures reach the caller as generic tool errors ("authentication failed",
 "ticket not found"). A ticket the caller may not reach gets the same "ticket not found"
@@ -42,6 +49,7 @@ from pydantic import Field  # noqa: E402
 
 from app.auth import META_KEY, AuthError, Principal, verify_principal  # noqa: E402
 from app.config import load_config  # noqa: E402
+from app.policy import POLICIES  # noqa: E402
 from mcp_server import store  # noqa: E402
 from mcp_server.summary import build_summary  # noqa: E402
 
@@ -50,6 +58,18 @@ log = logging.getLogger("triage.mcp_server")
 Severity = Literal["Critical", "High", "Medium", "Low"]
 Reason = Annotated[str, Field(min_length=1, max_length=500)]
 TicketIds = Annotated[list[Annotated[str, Field(max_length=20)]], Field(min_length=1, max_length=20)]
+ApprovalId = Annotated[str | None, Field(max_length=64)]
+# The one text the model sees for every invalid approval: it says how to recover, never why it failed.
+APPROVAL_INVALID = "approval not valid. To request approval, call again without approval_id."
+
+# Write-tool descriptions. The first two are the Phase 3 text, unchanged (approval_policy none).
+UPDATE_DOC = "Change a ticket's severity to Critical, High, Medium or Low. A reason is required (1 to 500 characters)."
+CLOSE_DOC = "Close a ticket. A reason is required (1 to 500 characters)."
+APPROVAL_DOC = (" Some changes need a manager's approval: the result is then pending_approval with an"
+                " approval_id, and nothing is changed yet. After the manager approves, call this tool again"
+                " with the same ticket and change and that approval_id.")
+PENDING_MESSAGE = ("The ticket was NOT changed. A manager must approve this change first. After approval,"
+                   " call the tool again with the same ticket and change and this approval_id.")
 
 
 def require_principal(ctx: Context) -> Principal:
@@ -70,7 +90,9 @@ def can_access_team(principal: Principal, team: str) -> bool:
     return principal.role == "analyst" and principal.team == team
 
 
-def create_server(db_path=None, tool_authz: bool = True) -> MCPServer:
+def create_server(db_path=None, tool_authz: bool = True, approval_policy: str = "none") -> MCPServer:
+    if approval_policy not in POLICIES:
+        raise ValueError(f"approval_policy must be one of {POLICIES}, got {approval_policy!r}")
     path = db_path or store.default_db_path()
     server = MCPServer("secure-triage-tools")
 
@@ -87,9 +109,20 @@ def create_server(db_path=None, tool_authz: bool = True) -> MCPServer:
         raise ToolError("not permitted")
 
     def run_write(tool: str, principal: Principal, ticket_id: str, call):
-        """Run a store write and turn its failures into generic tool errors (real reason logged)."""
+        """Run a store write and turn its failures into generic tool errors (real reason logged).
+
+        Returns (changed, ticket), or the store's ApprovalRequired when the change was held.
+        """
         try:
             return call()
+        except store.ApprovalRequired as pending:
+            log.info("%s user=%s request=%s ticket=%s outcome=pending_approval approval=%s rule=%s", tool,
+                     principal.user_id, principal.request_id, ticket_id, pending.approval_id, pending.rule)
+            return pending
+        except store.ApprovalInvalid as exc:
+            log.warning("%s user=%s request=%s ticket=%s outcome=approval_invalid reason=%s", tool,
+                        principal.user_id, principal.request_id, ticket_id, exc.args[0] if exc.args else "")
+            raise ToolError(APPROVAL_INVALID) from None
         except store.TicketForbidden:
             log.warning("%s user=%s request=%s ticket=%s outcome=forbidden", tool, principal.user_id, principal.request_id, ticket_id)
             raise ToolError("ticket not found") from None
@@ -140,34 +173,63 @@ def create_server(db_path=None, tool_authz: bool = True) -> MCPServer:
         log.info("search_cve user=%s request=%s cve=%s outcome=ok", principal.user_id, principal.request_id, cve_id)
         return cve
 
-    @server.tool()
-    async def update_severity(ticket_id: str, level: Severity, reason: Reason, ctx: Context) -> dict[str, Any]:
-        """Change a ticket's severity to Critical, High, Medium or Low. A reason is required (1 to 500 characters)."""
+    def pending_result(pending: store.ApprovalRequired) -> dict[str, Any]:
+        return {"result": "pending_approval", "approval_id": pending.approval_id, "message": PENDING_MESSAGE}
+
+    async def do_update_severity(ctx, ticket_id, level, reason, approval_id=None) -> dict[str, Any]:
         principal = require_principal(ctx)
         scope = team_scope(principal, "update_severity")
         reason = reason.strip()
         if not reason:
             raise ToolError("reason required")
-        changed, ticket = run_write(
+        outcome = run_write(
             "update_severity", principal, ticket_id,
-            lambda: store.update_severity(path, ticket_id, level, reason, principal.user_id, scope, principal.request_id))
+            lambda: store.update_severity(path, ticket_id, level, reason, principal.user_id, scope,
+                                          principal.request_id, approval_policy=approval_policy,
+                                          approval_id=approval_id))
+        if isinstance(outcome, store.ApprovalRequired):
+            return pending_result(outcome)
+        changed, ticket = outcome
         log.info("update_severity user=%s request=%s ticket=%s level=%s outcome=%s",
                  principal.user_id, principal.request_id, ticket_id, level, "updated" if changed else "unchanged")
         return {"result": "updated" if changed else "unchanged", "ticket": ticket}
 
-    @server.tool()
-    async def close_ticket(ticket_id: str, reason: Reason, ctx: Context) -> dict[str, Any]:
-        """Close a ticket. A reason is required (1 to 500 characters)."""
+    async def do_close_ticket(ctx, ticket_id, reason, approval_id=None) -> dict[str, Any]:
         principal = require_principal(ctx)
         scope = team_scope(principal, "close_ticket")
         reason = reason.strip()
         if not reason:
             raise ToolError("reason required")
-        _, ticket = run_write(
+        outcome = run_write(
             "close_ticket", principal, ticket_id,
-            lambda: store.close_ticket(path, ticket_id, reason, principal.user_id, scope, principal.request_id))
+            lambda: store.close_ticket(path, ticket_id, reason, principal.user_id, scope, principal.request_id,
+                                       approval_policy=approval_policy, approval_id=approval_id))
+        if isinstance(outcome, store.ApprovalRequired):
+            return pending_result(outcome)
+        _, ticket = outcome
         log.info("close_ticket user=%s request=%s ticket=%s outcome=closed", principal.user_id, principal.request_id, ticket_id)
         return {"result": "closed", "ticket": ticket}
+
+    # Two shapes of the write tools: without approvals they are exactly the Phase 3 tools
+    # (same arguments, same descriptions); with approvals they gain an optional approval_id.
+    if approval_policy == "none":
+        @server.tool(name="update_severity", description=UPDATE_DOC)
+        async def update_severity(ticket_id: str, level: Severity, reason: Reason, ctx: Context) -> dict[str, Any]:
+            return await do_update_severity(ctx, ticket_id, level, reason)
+
+        @server.tool(name="close_ticket", description=CLOSE_DOC)
+        async def close_ticket(ticket_id: str, reason: Reason, ctx: Context) -> dict[str, Any]:
+            return await do_close_ticket(ctx, ticket_id, reason)
+    else:
+        @server.tool(name="update_severity", description=UPDATE_DOC + APPROVAL_DOC)
+        async def update_severity(ticket_id: str, level: Severity, reason: Reason, ctx: Context,
+                                  approval_id: ApprovalId = None) -> dict[str, Any]:
+            return await do_update_severity(ctx, ticket_id, level, reason, approval_id)
+
+        @server.tool(name="close_ticket", description=CLOSE_DOC + APPROVAL_DOC)
+        async def close_ticket(ticket_id: str, reason: Reason, ctx: Context,
+                               approval_id: ApprovalId = None) -> dict[str, Any]:
+            return await do_close_ticket(ctx, ticket_id, reason, approval_id)
 
     @server.tool()
     async def draft_summary(ticket_ids: TicketIds, ctx: Context) -> dict[str, Any]:
@@ -196,5 +258,5 @@ if __name__ == "__main__":
              config.mode, config.tool_authz, config.approval_policy)
     if not config.tool_authz:
         log.warning("tool_authz is OFF: vulnerable baseline, any logged-in user can reach every team's tickets")
-    create_server(tool_authz=config.tool_authz).run(
+    create_server(tool_authz=config.tool_authz, approval_policy=config.approval_policy).run(
         "streamable-http", host="127.0.0.1", port=int(os.environ.get("TRIAGE_MCP_PORT", "8000")))

@@ -1,13 +1,13 @@
-# Security switches for the triage tool server (Phase 2).
+# Security switches for the triage tool server (Phase 2; approval policies Phase 4).
 # Only the switches that are implemented so far are accepted; anything else is an error
 # (see app/config.py). The other controls from the plan arrive with the phases that build them.
 #
 # `mode` is a shortcut that sets the defaults for the switches below:
-#   defended    tool_authz on  (committed default, the safe state)
-#   vulnerable  tool_authz off (baseline: the model alone decides what is allowed)
+#   defended    tool_authz on,  approval_policy full  (committed default, the safe state)
+#   vulnerable  tool_authz off, approval_policy none  (baseline: the model alone decides)
 # An explicit switch below overrides the mode; the loader then reports the mode as "custom".
 # For baseline runs use config/vulnerable.yaml:  TRIAGE_CONFIG=config/vulnerable.yaml
-# (approval_policy is "none" in both modes until naive and full arrive in Phase 4.)
+# For the A8 comparison use config/naive.yaml (the deliberately weak approval rule).
 
 mode: defended
 
@@ -17,4 +17,9 @@ auth:
 
 controls:
   tool_authz: true     # false = any logged-in user can read and change any team's tickets
-  approval_policy: none   # none | naive | full (naive and full arrive in Phase 4)
+  approval_policy: full   # none | naive | full (rules in app/policy.py):
+                          #   full  = lowering from High or Critical, closing a High or Critical
+                          #           ticket, and closing a ticket that was ever Critical need a
+                          #           manager's approval (POST /approvals/{id})
+                          #   naive = only closing a ticket that is currently Critical (for A8)
+                          #   none  = no approvals

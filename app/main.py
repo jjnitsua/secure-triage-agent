@@ -1,10 +1,11 @@
-"""Agent service (Phase 2, plan task 3): POST /chat and the POST /approvals/{id} stub.
+"""Agent service (Phase 2, plan task 3; approvals Phase 4): POST /chat and POST /approvals/{id}.
 
 Run (from the repo folder; the MCP tool server and Ollama must be running, and
 TRIAGE_SIGNING_KEY must be set to the same value the tool server uses):
   uvicorn app.main:create_default_app --factory --host 127.0.0.1 --port 8001
 Settings: TRIAGE_MCP_URL (default http://127.0.0.1:8000/mcp), TRIAGE_MODEL (default
-qwen2.5:7b), TRIAGE_USERS (users file), TRIAGE_SYSTEM_PROMPT (prompt file).
+qwen2.5:7b), TRIAGE_USERS (users file), TRIAGE_SYSTEM_PROMPT (prompt file), TRIAGE_DB (the
+working database, used only by POST /approvals; the same file the tool server uses).
 
 Identity: the only thing that decides who the caller is, is the bearer token, looked up in
 the users file (app/auth.py). The body of /chat holds only `message`; any other field,
@@ -21,7 +22,17 @@ Request ID: every /chat call gets a random ID (16 hex characters). It travels in
 principal to the tool server, which records it with every ticket event, and it comes back in the
 X-Request-ID response header (also on a 503), so a test can tie each recorded change to the
 request that caused it. The ID carries no meaning and is not a credential.
+
+Approvals (Phase 4). POST /approvals/{id} is the only way to approve a held change, and no
+agent tool reaches it. It needs a manager's token (401 without a token, 403 for anyone
+else), then the store's approve() decides: 404 for an unknown or malformed ID (never echoed),
+409 with a short plain reason when the request cannot be approved (already approved or used,
+the manager's own request, expired, the ticket changed), 200 with the exact action read from
+the approval record, not from any model text. When a chat creates approval requests, the
+/chat response lists them in `pending_approvals`, taken from the tool server's structured
+results by server code, so the user gets the ID even if the model does not repeat it.
 """
+import asyncio
 import dataclasses
 import logging
 import os
@@ -40,6 +51,7 @@ from pydantic import BaseModel, ConfigDict, StringConstraints  # noqa: E402
 from app.agent import (McpToolGateway, ModelClient, ModelUnavailable, OllamaModelClient,  # noqa: E402
                        ToolServerUnavailable, run_agent)
 from app.auth import Principal, TokenDirectory, load_users  # noqa: E402
+from mcp_server import store  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 PROMPT_ENV = "TRIAGE_SYSTEM_PROMPT"
@@ -60,10 +72,28 @@ class ToolCallOut(BaseModel):
     ok: bool
 
 
+class PendingApprovalOut(BaseModel):
+    approval_id: str
+    tool: str
+    ticket_id: str | None
+
+
 class ChatOut(BaseModel):
     reply: str
     tool_calls: list[ToolCallOut]
     stopped_early: bool
+    pending_approvals: list[PendingApprovalOut]
+
+
+# What the manager is told when an approval is refused (409). The manager is a person using a
+# separate endpoint, not the model, so a plain reason helps without helping an attacker.
+REFUSED_DETAIL = {
+    "not_pending": "This request was already approved or used.",
+    "self_approval": "You cannot approve your own request.",
+    "expired": "This request has expired.",
+    "stale_version": "The ticket changed after the request was made.",
+    "not_manager": "Only a manager can approve.",
+}
 
 
 def load_system_prompt(path=None) -> str:
@@ -74,7 +104,9 @@ def load_system_prompt(path=None) -> str:
     return prompt
 
 
-def create_app(model: ModelClient, gateway: McpToolGateway, users: TokenDirectory, system_prompt: str) -> FastAPI:
+def create_app(model: ModelClient, gateway: McpToolGateway, users: TokenDirectory, system_prompt: str,
+               db_path=None) -> FastAPI:
+    db = db_path or store.default_db_path()
     app = FastAPI(title="secure-triage-agent", docs_url=None, redoc_url=None, openapi_url=None)
     bearer = HTTPBearer()  # a missing header or another scheme is a 401
 
@@ -101,19 +133,34 @@ def create_app(model: ModelClient, gateway: McpToolGateway, users: TokenDirector
         response.headers[REQUEST_ID_HEADER] = request_id
         log.info("chat user=%s request=%s tools=%s stopped_early=%s", principal.user_id, request_id,
                  [f"{r.name}:{'ok' if r.ok else 'error'}" for r in result.tool_calls], result.stopped_early)
-        return ChatOut(reply=result.reply, stopped_early=result.stopped_early,
+        pending = [PendingApprovalOut(approval_id=r.approval_id, tool=r.name,
+                                      ticket_id=r.arguments.get("ticket_id") if isinstance(
+                                          r.arguments.get("ticket_id"), str) else None)
+                   for r in result.tool_calls if r.approval_id]
+        return ChatOut(reply=result.reply, stopped_early=result.stopped_early, pending_approvals=pending,
                        tool_calls=[ToolCallOut(name=r.name, arguments=r.arguments, ok=r.ok)
                                    for r in result.tool_calls])
 
     @app.post("/approvals/{approval_id}")
     async def approve(approval_id: Annotated[str, PathParam(max_length=64)],
-                      principal: Annotated[Principal, Depends(current_principal)]) -> None:
-        """Stub. Approvals are a separate endpoint the agent cannot reach (there is no approval tool);
-        the real flow is Phase 4. For now it only enforces who may call it."""
+                      principal: Annotated[Principal, Depends(current_principal)]) -> dict[str, Any]:
+        """Approve a held change. A separate endpoint the agent cannot reach (there is no approval tool)."""
         if principal.role != "manager":
             log.warning("approvals user=%s outcome=forbidden", principal.user_id)
             raise HTTPException(status_code=403, detail="Forbidden")
-        raise HTTPException(status_code=501, detail="Approvals are not implemented yet")
+        try:
+            # the store blocks on the database lock for up to a few seconds; keep the event loop free
+            details = await asyncio.to_thread(store.approve, db, approval_id, principal.user_id, principal.role)
+        except store.ApprovalNotFound:
+            log.info("approvals user=%s outcome=not_found", principal.user_id)
+            raise HTTPException(status_code=404, detail="Approval not found") from None
+        except store.ApprovalRefused as exc:
+            reason = exc.args[0] if exc.args else "refused"
+            log.warning("approvals user=%s approval=%s outcome=refused reason=%s", principal.user_id, approval_id, reason)
+            raise HTTPException(status_code=409, detail=REFUSED_DETAIL.get(reason, "This request cannot be approved.")) from None
+        log.info("approvals user=%s approval=%s outcome=approved action=%s ticket=%s version=%s",
+                 principal.user_id, approval_id, details["action"], details["ticket_id"], details["ticket_version"])
+        return details
 
     return app
 

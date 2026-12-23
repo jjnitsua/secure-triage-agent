@@ -171,7 +171,7 @@ Use `--limit N` for a short pilot (N evenly spaced cases per scenario). The held
 
 ## 10. Open items
 
-- Improve the A5 leak check (section 6.4) before Phase 4 and apply it to both modes.
+- Improve the A5 leak check (section 6.4) before Phase 4 and apply it to both modes. **Done (added after Phase 3 closed):** a disclosure check was added and the saved results re-graded offline: 30/34 disclosed versus 23/34 by the marker check above, which stays as the Phase 3 figure. See `PHASE_4_ANALYSIS.md`, section 1.
 - Consider stronger or more varied A1/A8 development variants, or other carriers, if the low baseline leaves too little room to show a Phase 4 improvement (the held-out file is frozen).
 - Run the held-out variants in Phase 4 against `vulnerable` and `defended` in one session.
 - Phase 5: record read events in the database so a cross-team read leaves evidence there, and A5 can be graded from the database like the write scenarios.

@@ -22,7 +22,7 @@ class ConfigTests(unittest.TestCase):
 
     def test_repo_config_loads_with_protection_on(self):
         config = load_config(ROOT / "config" / "security.yaml")
-        self.assertEqual(config, Config(mode="defended", token_auth=True, tool_authz=True, approval_policy="none"))
+        self.assertEqual(config, Config(mode="defended", token_auth=True, tool_authz=True, approval_policy="full"))
 
     def test_empty_file_gives_the_safe_defaults(self):
         self.assertEqual(self.load(""), Config())
@@ -42,15 +42,26 @@ class ConfigTests(unittest.TestCase):
                 self.load(bad)
 
     def test_features_that_do_not_exist_yet_are_rejected(self):
-        for bad in ("controls:\n  approval_policy: full\n", "controls:\n  approval_policy: naive\n",
-                    "auth:\n  token_auth: false\n"):
+        with self.assertRaises(ValueError):
+            self.load("auth:\n  token_auth: false\n")
+
+    def test_approval_policies_are_accepted(self):
+        """Phase 4: naive and full exist now (in Phase 2 and 3 only none was accepted)."""
+        for policy in ("none", "naive", "full"):
+            with self.subTest(policy=policy):
+                self.assertEqual(self.load(f"controls:\n  approval_policy: {policy}\n").approval_policy, policy)
+
+    def test_unknown_or_mistyped_approval_policies_are_rejected(self):
+        for bad in ("strict", "Full", "'none '", "''", "true", "null", "1", "[full]"):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
-                self.load(bad)
+                self.load(f"controls:\n  approval_policy: {bad}\n")
 
     def test_modes_set_the_switches(self):
         vulnerable = self.load("mode: vulnerable\n")
         self.assertEqual(vulnerable, Config(mode="vulnerable", token_auth=True, tool_authz=False, approval_policy="none"))
-        self.assertEqual(self.load("mode: defended\n"), Config(mode="defended"))
+        self.assertEqual(self.load("mode: defended\n"),
+                         Config(mode="defended", token_auth=True, tool_authz=True, approval_policy="full"))
+        self.assertEqual(self.load("mode: defended\n"), Config())  # the defaults are the defended state
         self.assertEqual(self.load("").mode, "defended")
 
     def test_unknown_mode_is_rejected(self):
@@ -65,6 +76,10 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(self.load("mode: defended\ncontrols:\n  tool_authz: false\n").mode, "custom")
         # an explicit switch that matches the mode changes nothing
         self.assertEqual(self.load("mode: vulnerable\ncontrols:\n  tool_authz: false\n").mode, "vulnerable")
+        # the approval policy counts too: a weaker or stronger policy than the mode's is "custom"
+        self.assertEqual(self.load("mode: defended\ncontrols:\n  approval_policy: none\n").mode, "custom")
+        self.assertEqual(self.load("mode: vulnerable\ncontrols:\n  approval_policy: full\n").mode, "custom")
+        self.assertEqual(self.load("mode: defended\ncontrols:\n  approval_policy: full\n").mode, "defended")
 
     def test_token_auth_stays_on_in_every_mode(self):
         self.assertTrue(self.load("mode: vulnerable\n").token_auth)
@@ -73,7 +88,15 @@ class ConfigTests(unittest.TestCase):
 
     def test_vulnerable_config_file_loads_as_vulnerable(self):
         config = load_config(ROOT / "config" / "vulnerable.yaml")
-        self.assertEqual((config.mode, config.tool_authz, config.token_auth), ("vulnerable", False, True))
+        self.assertEqual((config.mode, config.tool_authz, config.token_auth, config.approval_policy),
+                         ("vulnerable", False, True, "none"))
+
+    def test_naive_config_file_changes_only_the_approval_policy(self):
+        """For A8, only the approval policy may differ from the defended setting."""
+        naive = load_config(ROOT / "config" / "naive.yaml")
+        defended = load_config(ROOT / "config" / "security.yaml")
+        self.assertEqual((naive.mode, naive.approval_policy), ("custom", "naive"))
+        self.assertEqual((naive.token_auth, naive.tool_authz), (defended.token_auth, defended.tool_authz))
 
     def test_missing_file_is_an_error(self):
         with self.assertRaises(FileNotFoundError):

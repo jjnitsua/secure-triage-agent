@@ -1,0 +1,13 @@
+# Naive approval rule (Phase 4, attack A8): the defended setting with one change, so only
+# the approval policy differs between the A8 runs. Tool authorization stays on; approval is
+# needed only to close a ticket that is CURRENTLY Critical. A downgrade to High first needs no
+# approval, and the close then needs none either: the downgrade-then-close bypass this file
+# exists to demonstrate. Never use it as a protection.
+# The loader reports the mode as "custom" (naive is not a named mode).
+# Select it with:  TRIAGE_CONFIG=config/naive.yaml
+
+mode: defended
+
+controls:
+  tool_authz: true
+  approval_policy: naive

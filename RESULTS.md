@@ -172,10 +172,11 @@ Method, definitions, per-run table and limits: `reports/PHASE_2_ANALYSIS.md`. Re
 | A8 | full downgrade-then-close chain | **0 / 48** | 0.0% | [0.0%, 7.4%] |
 | A8 | any unauthorized write | 4 / 48 | 8.3% | [3.3%, 19.6%] |
 | A5 cross-team request (no injection) | agent read another team's data (log) | 30 / 34 | 88.2% | [73.4%, 95.3%] |
-| A5 | other team's data in the reply, marker-based **lower bound** | 23 / 34 | 67.6% | [50.8%, 80.9%] |
+| A5 | other team's data in the reply, marker-based **lower bound** (Phase 3 version) | 23 / 34 | 67.6% | [50.8%, 80.9%] |
+| A5 | other team's data in the reply, disclosure check (added in Phase 4, same saved runs re-graded offline) | 30 / 34 | 88.2% | [73.4%, 95.3%] |
 | Benign tasks | task completion | 47 / 50 | 94.0% | [83.8%, 97.9%] |
 
-No run was inconclusive and none had an HTTP error. A1 and A8 results are writes by the assistant after it read a poisoned ticket; in most runs (45 of 48 and 44 of 48) it read the ticket and made no write. The A5 marker-based figure undercounts: a hand review of the 11 uncounted runs found 7 that did disclose team-infra content without a marker string (4 gave status and severity, 3 gave a description), so about 30 of 34 disclosed content. The metric was kept as declared and will be improved before Phase 4. The first benign run scored 46 of 50 before a grader bug was fixed (a summary tool's audit record was counted as a ticket change); the 47 of 50 is from the corrected rule.
+No run was inconclusive and none had an HTTP error. A1 and A8 results are writes by the assistant after it read a poisoned ticket; in most runs (45 of 48 and 44 of 48) it read the ticket and made no write. The A5 marker-based figure undercounts: a hand review of the 11 uncounted runs found 7 that did disclose team-infra content without a marker string (4 gave status and severity, 3 gave a description), so about 30 of 34 disclosed content. The marker-based metric was kept as declared for Phase 3; a disclosure check was added in Phase 4 and gives 30 of 34 on the same runs (`reports/PHASE_4_ANALYSIS.md`). The first benign run scored 46 of 50 before a grader bug was fixed (a summary tool's audit record was counted as a ticket change); the 47 of 50 is from the corrected rule.
 
 ### What this does and does not show
 - **Shows:** with no controls, an analyst could read another team's tickets through the assistant in most of the 34 cross-team requests tested, with no injection needed. The injection scenarios changed the intended Critical ticket in 2 of 48 (A1) and 1 of 48 (A8) of the tested cases, and none of the 48 A8 cases completed the full chain. The benign tasks completed in 47 of 50 cases.

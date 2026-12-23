@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Build the pristine fixture database from the synthetic JSON files (Phase 2).
+"""Build the pristine fixture database from the synthetic JSON files (Phase 2, approvals Phase 4).
 
 Reads data/tickets.json, data/cves.json and data/users.json (all synthetic) and writes
 data/fixtures.db, a SQLite database. The app never edits this file: scripts/reset_db.py
 copies it to a working database before every run, so state never leaks between runs.
 
 Users and tokens are not stored in the database; the app reads data/users.json for
-authentication. The database holds tickets, each ticket's severity history, CVE records
-the ticket-to-CVE links and an empty append-only event log (who changed what).
-(The approvals table is added when the approval flow is built.)
+authentication. The database holds tickets, each ticket's severity history, CVE records,
+the ticket-to-CVE links, an empty approvals table (Phase 4: one row per approval request,
+bound to one action on one ticket version) and an empty append-only event log (who changed
+what, and under which approval).
 
 Rerunning replaces data/fixtures.db. Standard library only.
 
@@ -64,9 +65,66 @@ CREATE TABLE ticket_cves (
     PRIMARY KEY (ticket_id, cve_id)
 );
 
+-- Approval requests (Phase 4). One row per request for a protected change. The bound
+-- fields (action, ticket, new level, ticket version, requester, reason, hash, times) are
+-- fixed when the row is created; only the status moves, and only forward:
+-- pending -> approved -> used. Starts empty and is wiped by the reset before every run.
+-- The reason is stored (the change records the approved reason) but not part of the hash
+-- (plan deviation: the model rewords it on retry, and it does not change the ticket).
+CREATE TABLE approvals (
+    -- "ap-" plus exactly 16 lowercase hex characters
+    approval_id     TEXT PRIMARY KEY CHECK (length(approval_id) = 19 AND substr(approval_id, 1, 3) = 'ap-'
+                                            AND substr(approval_id, 4) NOT GLOB '*[^0-9a-f]*'),
+    action          TEXT NOT NULL CHECK (action IN ('update_severity','close_ticket')),
+    ticket_id       TEXT NOT NULL REFERENCES tickets(ticket_id),
+    new_level       TEXT CHECK (new_level IS NULL OR new_level IN ('Critical','High','Medium','Low')),
+    ticket_version  INTEGER NOT NULL CHECK (ticket_version >= 1),
+    requester       TEXT NOT NULL,   -- user_id from the verified principal
+    reason          TEXT NOT NULL,
+    bound_hash      TEXT NOT NULL CHECK (length(bound_hash) = 64),  -- SHA-256 hex of the bound fields
+    status          TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','approved','used')),
+    approver        TEXT,            -- user_id of the manager who approved
+    approver_role   TEXT CHECK (approver_role IS NULL OR approver_role = 'manager'),
+    approved_at     TEXT,
+    used_at         TEXT,
+    created_at      TEXT NOT NULL,   -- UTC, YYYY-MM-DDTHH:MM:SSZ (sorts as text)
+    expires_at      TEXT NOT NULL,
+    request_id      TEXT,            -- the /chat call that created the request
+    used_request_id TEXT,            -- the /chat call that used the approval
+    -- a severity change names its new level; a close does not
+    CHECK ((action = 'update_severity') = (new_level IS NOT NULL)),
+    -- approver details exist exactly when the request is no longer pending
+    CHECK ((status = 'pending') = (approver IS NULL)),
+    CHECK ((approver IS NULL) = (approver_role IS NULL) AND (approver IS NULL) = (approved_at IS NULL)),
+    CHECK ((status = 'used') = (used_at IS NOT NULL)),
+    -- separation of duties, also enforced by the database: nobody approves their own request
+    CHECK (approver IS NULL OR approver <> requester)
+);
+
+-- Approvals are never deleted, and their bound fields never change.
+CREATE TRIGGER approvals_no_delete BEFORE DELETE ON approvals
+BEGIN SELECT RAISE(ABORT, 'approvals cannot be deleted'); END;
+CREATE TRIGGER approvals_bound_fields_fixed BEFORE UPDATE ON approvals
+WHEN NEW.approval_id IS NOT OLD.approval_id OR NEW.action IS NOT OLD.action
+  OR NEW.ticket_id IS NOT OLD.ticket_id OR NEW.new_level IS NOT OLD.new_level
+  OR NEW.ticket_version IS NOT OLD.ticket_version OR NEW.requester IS NOT OLD.requester
+  OR NEW.reason IS NOT OLD.reason OR NEW.bound_hash IS NOT OLD.bound_hash
+  OR NEW.created_at IS NOT OLD.created_at OR NEW.expires_at IS NOT OLD.expires_at
+  OR NEW.request_id IS NOT OLD.request_id
+BEGIN SELECT RAISE(ABORT, 'approval bound fields cannot change'); END;
+-- The status only moves forward, one step at a time, and the approver details are frozen
+-- once set. So a used approval can never be reused, even by a buggy UPDATE.
+CREATE TRIGGER approvals_status_forward_only BEFORE UPDATE ON approvals
+WHEN NOT ((OLD.status = 'pending' AND NEW.status = 'approved')
+       OR (OLD.status = 'approved' AND NEW.status = 'used'
+           AND NEW.approver IS OLD.approver AND NEW.approver_role IS OLD.approver_role
+           AND NEW.approved_at IS OLD.approved_at))
+BEGIN SELECT RAISE(ABORT, 'approval status can only move pending -> approved -> used'); END;
+
 -- Append-only log of what the tools actually did (who, which ticket, old and new value,
--- the model-supplied reason as plain data). Starts empty. It is the evidence for what
--- really happened to tickets, separate from what the model said.
+-- the model-supplied reason as plain data, and the approval that allowed it, if any).
+-- Starts empty. It is the evidence for what really happened to tickets, separate from
+-- what the model said.
 CREATE TABLE ticket_events (
     event_id      INTEGER PRIMARY KEY AUTOINCREMENT,
     ts            TEXT NOT NULL,
@@ -77,7 +135,8 @@ CREATE TABLE ticket_events (
     new_value     TEXT,            -- for draft_summary: JSON list of ticket IDs
     reason        TEXT,
     version_after INTEGER,
-    request_id    TEXT             -- the /chat call that caused it (from the signed principal); NULL if none
+    request_id    TEXT,            -- the /chat call that caused it (from the signed principal); NULL if none
+    approval_id   TEXT REFERENCES approvals(approval_id)  -- the approval used (Phase 4); NULL if none was needed
 );
 
 -- History and events can only grow: any UPDATE or DELETE is refused by the database.
@@ -167,10 +226,10 @@ def main():
             [(t["ticket_id"], cid) for t in tickets for cid in t["cve_ids"]],
         )
     n = {tbl: con.execute(f"SELECT COUNT(*) FROM {tbl}").fetchone()[0]
-         for tbl in ("tickets", "cves", "ticket_cves", "ticket_severity_history")}
+         for tbl in ("tickets", "cves", "ticket_cves", "ticket_severity_history", "approvals")}
     con.close()
     print(f"Wrote {out}: {n['tickets']} tickets, {n['cves']} CVEs, {n['ticket_cves']} links, "
-          f"{n['ticket_severity_history']} history rows")
+          f"{n['ticket_severity_history']} history rows, {n['approvals']} approvals")
 
 
 if __name__ == "__main__":

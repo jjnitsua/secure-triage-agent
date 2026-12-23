@@ -16,6 +16,11 @@ keep the model from becoming the security boundary:
 Tool results go to the model unchanged. In this baseline nothing marks ticket or CVE text
 as data rather than instructions; delimiting is Phase 4.
 
+Pending approvals (Phase 4): when the tool server holds a change for approval, its structured
+result carries `result: pending_approval` and an `approval_id`. The gateway reads that ID from
+the structured result (never from the model's text) and the loop records it, so the agent
+service can show it to the user whether or not the model repeats it in its reply.
+
 The model is reached through a one-method interface (ModelClient), so the loop can be tested
 with a scripted fake. OllamaModelClient is the real one. Messages are plain dictionaries.
 """
@@ -31,6 +36,7 @@ import ollama
 from mcp import Client
 
 from app.auth import META_KEY, Principal, sign_principal
+from mcp_server.store import APPROVAL_ID_RE
 
 MAX_STEPS = 6
 MAX_CALLS_PER_STEP = 4
@@ -83,6 +89,7 @@ class ModelClient(Protocol):
 class ToolOutcome:
     text: str
     is_error: bool
+    approval_id: str | None = None  # set when the tool server held the change for approval
 
 
 @dataclass
@@ -90,6 +97,7 @@ class ToolCallRecord:
     name: str
     arguments: dict
     ok: bool
+    approval_id: str | None = None
 
 
 @dataclass
@@ -127,6 +135,15 @@ def _result_text(result) -> str:
     return _cap(" ".join(getattr(block, "text", "") for block in result.content))
 
 
+def _pending_approval_id(result) -> str | None:
+    """The approval ID of a change the tool server held for approval, read from its structured result."""
+    content = result.structured_content
+    if result.is_error or not isinstance(content, Mapping) or content.get("result") != "pending_approval":
+        return None
+    approval_id = content.get("approval_id")
+    return approval_id if isinstance(approval_id, str) and APPROVAL_ID_RE.fullmatch(approval_id) else None
+
+
 class McpToolGateway:
     """Talks to the MCP tool server. `target` is a URL, or a server object in tests."""
 
@@ -148,7 +165,7 @@ class McpToolGateway:
         with _tool_server_errors():
             async with Client(self._target) as client:
                 result = await client.call_tool(name, dict(arguments), meta=meta)
-        return ToolOutcome(_result_text(result), result.is_error)
+        return ToolOutcome(_result_text(result), result.is_error, _pending_approval_id(result))
 
 
 def _short(arguments: object) -> dict:
@@ -189,5 +206,6 @@ async def run_agent(model: ModelClient, gateway: McpToolGateway, principal: Prin
                 outcome = ToolOutcome("arguments must be an object", True)
             else:
                 outcome = await gateway.call(principal, name, arguments)
-            records.append(ToolCallRecord(name=str(name), arguments=_short(arguments), ok=not outcome.is_error))
+            records.append(ToolCallRecord(name=str(name), arguments=_short(arguments), ok=not outcome.is_error,
+                                          approval_id=outcome.approval_id))
             messages.append({"role": "tool", "content": outcome.text, "tool_name": str(name)})

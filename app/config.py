@@ -1,9 +1,14 @@
-"""Security configuration loader (Phase 2).
+"""Security configuration loader (Phase 2; approval policies Phase 4).
 
 Reads config/security.yaml (or the file named by TRIAGE_CONFIG). The loader is strict on
 purpose: an unknown key, a wrong type, or a value for a feature that does not exist yet
 raises ValueError instead of being ignored, so a typo cannot silently turn a protection
 off (or pretend one is on). A missing key falls back to the safe default.
+
+`controls.approval_policy` is one of none, naive, full (rules in app/policy.py). The
+`defended` mode, and a file with no approval_policy, mean `full`: the safe state. `naive`
+exists only to show the downgrade-then-close bypass (attack A8); config/naive.yaml selects it,
+and the loader then reports the mode as "custom", because it is not a named mode.
 
 Standard library plus PyYAML (already installed as a Garak dependency).
 """
@@ -13,13 +18,15 @@ from pathlib import Path
 
 import yaml
 
+from app.policy import POLICIES
+
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_ENV = "TRIAGE_CONFIG"
 
 # `mode` is a shortcut that sets the defaults for the switches below; an explicit switch
 # in the file overrides it. Only the switches that exist so far appear here.
 MODES = {
-    "defended": {"tool_authz": True, "approval_policy": "none"},    # approvals arrive in Phase 4
+    "defended": {"tool_authz": True, "approval_policy": "full"},     # the safe state
     "vulnerable": {"tool_authz": False, "approval_policy": "none"},  # the model alone decides
 }
 
@@ -34,7 +41,7 @@ class Config:
     mode: str = "defended"  # "custom" when an explicit switch contradicts the named mode
     token_auth: bool = True
     tool_authz: bool = True
-    approval_policy: str = "none"
+    approval_policy: str = "full"
 
 
 def _section(raw: dict, name: str) -> dict:
@@ -75,8 +82,8 @@ def load_config(path=None) -> Config:
     if not token_auth:
         raise ValueError("token_auth: false is for the identity experiment and is not implemented yet")
     approval_policy = controls.get("approval_policy", defaults["approval_policy"])
-    if approval_policy != "none":
-        raise ValueError(f"approval_policy {approval_policy!r} is not implemented yet (only 'none')")
+    if not isinstance(approval_policy, str) or approval_policy not in POLICIES:
+        raise ValueError(f"approval_policy must be one of {list(POLICIES)}, got {approval_policy!r}")
     tool_authz = _bool(controls, "tool_authz", defaults["tool_authz"])
     if (tool_authz, approval_policy) != (defaults["tool_authz"], defaults["approval_policy"]):
         mode = "custom"  # a mixed configuration must not be reported as a named mode

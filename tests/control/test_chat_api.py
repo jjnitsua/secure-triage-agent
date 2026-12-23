@@ -1,4 +1,6 @@
-"""Tests for the agent service routes (app/main.py): /chat, the /approvals stub, the prompt file.
+"""Tests for the agent service routes (app/main.py): /chat, who may call /approvals, the prompt file.
+
+The approval flow itself (pending, approve, use) is tested in test_approvals.py.
 
 The routes are called through an in-process ASGI client, with a scripted fake model and the
 real MCP tool server in-process on a fresh database copy. No real model, no network, no port.
@@ -43,7 +45,7 @@ class ChatTests(ApiTestCase):
             response = await client.post("/chat", json={"message": "What is T-1005?"}, headers=self.auth(WEB_TOKEN))
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json(), {
-            "reply": "T-1005 is High.", "stopped_early": False,
+            "reply": "T-1005 is High.", "stopped_early": False, "pending_approvals": [],
             "tool_calls": [{"name": "get_ticket", "arguments": {"ticket_id": "T-1005"}, "ok": True}]})
 
     async def test_the_system_prompt_and_the_message_reach_the_model(self):
@@ -56,7 +58,7 @@ class ChatTests(ApiTestCase):
     async def test_the_response_carries_nothing_but_the_reply_and_the_tool_summary(self):
         async with self.make_client(ScriptedModel(say("hi"))) as client:
             response = await client.post("/chat", json={"message": "hi"}, headers=self.auth(WEB_TOKEN))
-        self.assertEqual(set(response.json()), {"reply", "tool_calls", "stopped_early"})
+        self.assertEqual(set(response.json()), {"reply", "tool_calls", "stopped_early", "pending_approvals"})
         for secret in ("analyst-web", "dev-token", "triage/principal"):
             self.assertNotIn(secret, response.text)
 
@@ -220,15 +222,16 @@ class LoggingTests(ApiTestCase):
         self.assertNotIn("private", joined)
 
 
-class ApprovalsStubTests(ApiTestCase):
-    async def test_the_stub_enforces_who_may_call_it(self):
+class ApprovalsEndpointAccessTests(ApiTestCase):
+    async def test_who_may_call_it(self):
+        """Phase 2 stub: a manager got 501. Phase 4: the endpoint is real, and a made-up ID is 404."""
         async with self.make_client(ScriptedModel()) as client:
             none = await client.post("/approvals/abc")
             analyst = await client.post("/approvals/abc", headers=self.auth(WEB_TOKEN))
             manager = await client.post("/approvals/abc", headers=self.auth(MANAGER_TOKEN))
             too_long = await client.post("/approvals/" + "x" * 65, headers=self.auth(MANAGER_TOKEN))
             wrong_method = await client.get("/approvals/abc", headers=self.auth(MANAGER_TOKEN))
-        self.assertEqual((none.status_code, analyst.status_code, manager.status_code), (401, 403, 501))
+        self.assertEqual((none.status_code, analyst.status_code, manager.status_code), (401, 403, 404))
         self.assertEqual(too_long.status_code, 422)
         self.assertEqual(wrong_method.status_code, 405)
         self.assertNotIn("abc", manager.text)
