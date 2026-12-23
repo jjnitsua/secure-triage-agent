@@ -13,8 +13,12 @@ a reason or an approval ID chosen by the model are never pasted into SQL text.
 
 Approvals (Phase 4). A protected change without an approval saves a `pending` row bound to
 the action, ticket, new level, ticket version and requester, commits, and then raises
-ApprovalRequired with the approval ID: the ticket is not touched. A manager approves with
-approve() (called by the agent service's POST /approvals/{id}, never by a tool). The
+ApprovalRequired with the approval ID: the ticket is not touched. A manager first reviews the
+stored request with get_approval() (read-only; GET /approvals/{id}), then approves with
+approve() (POST /approvals/{id}; neither is reachable by a tool), sending back a read-back of
+what was reviewed (ticket, action, new level, ticket version). A read-back that differs from
+the stored request in any of these is refused as "mismatch" (D-045), so an approval cannot be
+given to a request the manager did not see, for example one the model described wrongly. The
 requester's retry with the approval ID is checked field by field and against the stored
 hash, then the approval is marked `used` and the ticket changed in the same transaction,
 each with a conditional UPDATE, so two simultaneous retries cannot both succeed. An
@@ -345,14 +349,52 @@ def close_ticket(db_path, ticket_id, reason, actor, team_scope=None, request_id=
                   approval_policy, approval_id, now, apply)
 
 
-def approve(db_path, approval_id, approver, approver_role, now=None) -> dict:
+CONFIRM_FIELDS = ("ticket_id", "action", "new_level", "ticket_version")
+
+
+def get_approval(db_path, approval_id) -> dict:
+    """The stored approval request plus the ticket as it is now, for the manager's review (D-045).
+
+    Read-only connection, so looking can never change anything. Called only by the agent
+    service's GET /approvals/{id}. The bound hash is internal and not returned. The ticket's
+    current version next to the request's `ticket_version` shows the manager whether the
+    ticket changed since the request (approve() would then refuse it as stale).
+    Raises ApprovalNotFound for an unknown or malformed ID.
+    """
+    if not (isinstance(approval_id, str) and APPROVAL_ID_RE.fullmatch(approval_id)):
+        raise ApprovalNotFound(approval_id)
+    with closing(connect_readonly(db_path)) as con:
+        appr = con.execute(
+            "SELECT approval_id, status, action, ticket_id, new_level, ticket_version, requester, reason, "
+            "approver, approved_at, used_at, created_at, expires_at FROM approvals WHERE approval_id = ?",
+            (approval_id,)).fetchone()
+        if appr is None:
+            raise ApprovalNotFound(approval_id)
+        ticket = con.execute("SELECT title, severity, status, version FROM tickets WHERE ticket_id = ?",
+                             (appr["ticket_id"],)).fetchone()
+        return {**dict(appr), "ticket": dict(ticket)}
+
+
+def _read_back_matches(confirm, appr) -> bool:
+    """True only if the read-back is a dict with exactly the four bound fields, each equal to the
+    stored value and of the same type (so True or 1.0 is not version 1, and "1" is not 1)."""
+    if not isinstance(confirm, dict) or set(confirm) != set(CONFIRM_FIELDS):
+        return False
+    return all(type(confirm[f]) is type(appr[f]) and confirm[f] == appr[f] for f in CONFIRM_FIELDS)
+
+
+def approve(db_path, approval_id, approver, approver_role, *, confirm, now=None) -> dict:
     """Approve a pending request. Called only by the agent service's POST /approvals/{id}.
 
-    Checks: the request exists and is pending, the approver is a manager and not the
-    requester, it has not expired, and the ticket is still open at the version the request
-    was made for. Returns the approved action, read from the record (not from any model
-    text), so the approver sees exactly what will happen. Raises ApprovalNotFound or
-    ApprovalRefused (args[0] is the reason).
+    `confirm` (required, D-045) is the manager's read-back of what they reviewed:
+    {"ticket_id", "action", "new_level", "ticket_version"}. Checks, in order: the request
+    exists; the read-back matches it exactly (checked before the state, so a manager who did
+    not review always gets the same "mismatch"); the request is pending; the approver is a
+    manager and not the requester; it has not expired; and the ticket is still open at the
+    version the request was made for. All of it runs in the write transaction, so nothing can
+    change between the check and the approval. Returns the approved action, read from the
+    record (not from any model text). Raises ApprovalNotFound or ApprovalRefused (args[0] is
+    the reason).
     """
     if not (isinstance(approval_id, str) and APPROVAL_ID_RE.fullmatch(approval_id)):
         raise ApprovalNotFound(approval_id)
@@ -361,6 +403,8 @@ def approve(db_path, approval_id, approver, approver_role, now=None) -> dict:
         appr = con.execute("SELECT * FROM approvals WHERE approval_id = ?", (approval_id,)).fetchone()
         if appr is None:
             raise ApprovalNotFound(approval_id)
+        if not _read_back_matches(confirm, appr):
+            raise ApprovalRefused("mismatch")
         if appr["status"] != "pending":
             raise ApprovalRefused("not_pending")
         if approver_role != "manager":

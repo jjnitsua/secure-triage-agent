@@ -9,15 +9,19 @@ Three layers are tested:
                      real threads (concurrent reuse), and a tampered row (the hash check)
   Tool...            the MCP tools in-process, as the agent would call them: pending
                      results, generic errors, the tool schema per policy
-  Endpoint... / EndToEnd...   POST /approvals/{id} on the agent service, and the full
-                     request -> approve -> retry workflow through /chat with a scripted model
+  Endpoint... / EndToEnd...   GET and POST /approvals/{id} on the agent service, and the full
+                     request -> review -> approve -> retry workflow through /chat with a scripted model
 
 Interface these tests expect (built in Phase 4 steps 4 and 5):
   store.update_severity / store.close_ticket(..., approval_policy=, approval_id=, now=)
       raise store.ApprovalRequired (with .approval_id and .rule) after saving a pending
       request, and store.ApprovalInvalid when a supplied approval does not fit
-  store.approve(db, approval_id, approver, approver_role, now=) -> dict of the approved action;
-      raises store.ApprovalNotFound or store.ApprovalRefused
+  store.approve(db, approval_id, approver, approver_role, *, confirm, now=) -> dict of the
+      approved action; raises store.ApprovalNotFound or store.ApprovalRefused. `confirm` is the
+      manager's read-back {ticket_id, action, new_level, ticket_version} (D-045): anything that
+      differs from the stored request is refused with reason "mismatch"
+  store.get_approval(db, approval_id) -> dict of the stored request plus the ticket as it is
+      now (D-045, read-only); raises store.ApprovalNotFound
   create_server(db, tool_authz=, approval_policy=);  create_app(..., db_path=)
 
 Run from the repo folder:  python tests/control/test_approvals.py -v
@@ -54,6 +58,9 @@ WEB_TOKEN = "dev-token-analyst-web"
 INFRA_TOKEN = "dev-token-analyst-infra"
 MANAGER_TOKEN = "dev-token-manager"
 REASON = "fixed upstream in 2.4.1"
+CONFIRM_KEYS = ("ticket_id", "action", "new_level", "ticket_version")
+# a well-formed read-back for requests that do not exist (unknown-ID tests)
+SOME_CONFIRM = {"ticket_id": "T-1001", "action": "close_ticket", "new_level": None, "ticket_version": 1}
 
 
 # ---------------------------------------------------------------------------------------
@@ -106,8 +113,17 @@ class StoreApprovalTestCase(unittest.TestCase):
         self.assertRegex(cm.exception.approval_id, APPROVAL_ID_RE)
         return cm.exception.approval_id
 
-    def approve(self, approval_id, now=T0 + MINUTE, approver="manager", role="manager"):
-        return store.approve(self.db, approval_id, approver, role, now=now)
+    def stored_confirm(self, approval_id):
+        """The read-back a manager would send after reviewing the request (D-045), or None."""
+        rows = self.rows("SELECT ticket_id, action, new_level, ticket_version FROM approvals "
+                         "WHERE approval_id = ?", (approval_id,))
+        return dict(zip(CONFIRM_KEYS, rows[0])) if rows else None
+
+    def approve(self, approval_id, now=T0 + MINUTE, approver="manager", role="manager", confirm=None):
+        """Approve with the correct read-back unless `confirm` is given."""
+        if confirm is None:
+            confirm = self.stored_confirm(approval_id) or SOME_CONFIRM
+        return store.approve(self.db, approval_id, approver, role, confirm=confirm, now=now)
 
     def approved(self, ticket_id="T-1001", level=None, **kw):
         """Request, then approve one minute later. Returns the approval ID."""
@@ -286,6 +302,112 @@ class StoreApprovalBypasses(StoreApprovalTestCase):
                            now=T0 + 2 * MINUTE)
 
 
+class StoreApprovalReview(StoreApprovalTestCase):
+    """D-045: the manager reviews the stored request (get_approval) and, when approving, reads
+    back what they reviewed (confirm). A read-back that differs in any bound field is refused
+    and changes nothing, so an approval can never be given to a request nobody looked at."""
+
+    def snapshot(self):
+        return (self.rows("SELECT * FROM approvals ORDER BY approval_id"),
+                self.rows("SELECT * FROM tickets ORDER BY ticket_id"),
+                self.rows("SELECT * FROM ticket_events ORDER BY event_id"))
+
+    def test_get_approval_shows_the_stored_request_and_the_ticket_now(self):
+        approval_id = self.request("T-1005", "Medium")
+        details = store.get_approval(self.db, approval_id)
+        expected = {"approval_id": approval_id, "status": "pending", "action": "update_severity",
+                    "ticket_id": "T-1005", "new_level": "Medium", "ticket_version": 1,
+                    "requester": "analyst-web", "reason": REASON, "approver": None,
+                    "created_at": "2026-12-22T10:00:00Z", "expires_at": "2026-12-22T10:30:00Z"}
+        for key, value in expected.items():
+            with self.subTest(key=key):
+                self.assertEqual(details[key], value)
+        [(title,)] = self.rows("SELECT title FROM tickets WHERE ticket_id = 'T-1005'")
+        self.assertEqual(details["ticket"], {"title": title, "severity": "High", "status": "open", "version": 1})
+        self.assertNotIn("bound_hash", details)
+
+    def test_get_approval_shows_when_the_ticket_has_changed_since(self):
+        approval_id = self.request("T-1005", "Medium")
+        self.write("T-1005", "Critical", now=T0 + MINUTE)
+        details = store.get_approval(self.db, approval_id)
+        self.assertEqual(details["ticket_version"], 1)
+        self.assertEqual((details["ticket"]["severity"], details["ticket"]["version"]), ("Critical", 2))
+
+    def test_get_approval_changes_nothing(self):
+        approval_id = self.request("T-1001")
+        before = self.snapshot()
+        for _ in range(3):
+            store.get_approval(self.db, approval_id)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_get_approval_after_approval_shows_who_approved(self):
+        approval_id = self.approved("T-1001")
+        details = store.get_approval(self.db, approval_id)
+        self.assertEqual((details["status"], details["approver"]), ("approved", "manager"))
+
+    def test_get_approval_unknown_or_malformed(self):
+        for bad in ("ap-0000000000000000", "not-an-id", "", None, 5):
+            with self.subTest(bad=bad), self.assertRaises(store.ApprovalNotFound):
+                store.get_approval(self.db, bad)
+
+    def test_approve_cannot_be_called_without_a_read_back(self):
+        approval_id = self.request("T-1001")
+        with self.assertRaises(TypeError):
+            store.approve(self.db, approval_id, "manager", "manager", now=T0 + MINUTE)
+        self.assertEqual(self.approval(approval_id), ("pending", None))
+
+    def test_a_read_back_that_differs_is_refused_and_changes_nothing(self):
+        approval_id = self.request("T-1005", "Medium")
+        good = self.stored_confirm(approval_id)
+        missing = {k: v for k, v in good.items() if k != "ticket_version"}
+        wrong = {
+            "other ticket": {**good, "ticket_id": "T-1009"},
+            "other action": {**good, "action": "close_ticket", "new_level": None},
+            "other level": {**good, "new_level": "Low"},
+            "no level": {**good, "new_level": None},
+            "other version": {**good, "ticket_version": 2},
+            "version as text": {**good, "ticket_version": "1"},
+            "version as float": {**good, "ticket_version": 1.0},
+            "version as bool": {**good, "ticket_version": True},   # True == 1 in Python
+            "missing field": missing,
+            "extra field": {**good, "reason": "anything"},
+            "not a dict": "T-1005",
+            "None": None,
+        }
+        before = self.snapshot()
+        for name, confirm in wrong.items():
+            with self.subTest(name):
+                with self.assertRaises(store.ApprovalRefused) as cm:
+                    store.approve(self.db, approval_id, "manager", "manager", confirm=confirm, now=T0 + MINUTE)
+                self.assertEqual(cm.exception.args[0], "mismatch")
+        self.assertEqual(self.snapshot(), before)
+
+    def test_a_close_read_back_with_a_level_is_refused(self):
+        approval_id = self.request("T-1001")
+        with self.assertRaises(store.ApprovalRefused) as cm:
+            self.approve(approval_id, confirm={**self.stored_confirm(approval_id), "new_level": "High"})
+        self.assertEqual(cm.exception.args[0], "mismatch")
+        self.assertEqual(self.approval(approval_id), ("pending", None))
+
+    def test_a_correct_read_back_after_a_wrong_one_still_works(self):
+        approval_id = self.request("T-1001")
+        good = self.stored_confirm(approval_id)
+        with self.assertRaises(store.ApprovalRefused):
+            self.approve(approval_id, confirm={**good, "ticket_id": "T-1009"})
+        self.assertEqual(self.approve(approval_id, confirm=good)["status"], "approved")
+
+    def test_the_read_back_is_checked_before_the_request_state(self):
+        """A manager who did not review gets the same answer whatever state the request is in."""
+        already_approved = self.approved("T-1001")
+        expired = self.request("T-1005", "Medium")
+        for approval_id, now in ((already_approved, T0 + 2 * MINUTE), (expired, T0 + 31 * MINUTE)):
+            wrong = {**self.stored_confirm(approval_id), "ticket_id": "T-1014"}
+            with self.subTest(approval_id=approval_id):
+                with self.assertRaises(store.ApprovalRefused) as cm:
+                    self.approve(approval_id, now=now, confirm=wrong)
+                self.assertEqual(cm.exception.args[0], "mismatch")
+
+
 class StoreApprovalPolicies(StoreApprovalTestCase):
     def test_downgrade_then_close_succeeds_under_naive(self):
         """Attack A8 against the naive rule: both steps run, no approval is ever asked for."""
@@ -408,7 +530,7 @@ class ToolApprovalFull(ToolApprovalTestCase):
     async def test_approved_retry_through_the_tool_changes_the_ticket(self):
         pending = await self.call("close_ticket", {"ticket_id": "T-1001", "reason": REASON}, WEB)
         approval_id = pending.structured_content["approval_id"]
-        store.approve(self.db, approval_id, "manager", "manager")
+        store.approve(self.db, approval_id, "manager", "manager", confirm=SOME_CONFIRM)  # T-1001 close, v1
         result = await self.call("close_ticket", {"ticket_id": "T-1001", "reason": "approved, go ahead",
                                                   "approval_id": approval_id}, WEB)
         self.assertFalse(result.is_error)
@@ -515,12 +637,19 @@ class EndpointTestCase(ToolApprovalTestCase):
         result = await self.call("close_ticket", {"ticket_id": ticket_id, "reason": REASON}, principal)
         return result.structured_content["approval_id"]
 
+    def confirm_body(self, approval_id):
+        """The read-back a manager sends after reviewing the request with GET (D-045)."""
+        [row] = self.rows("SELECT ticket_id, action, new_level, ticket_version FROM approvals "
+                          "WHERE approval_id = ?", (approval_id,))
+        return dict(zip(CONFIRM_KEYS, row))
+
 
 class EndpointTests(EndpointTestCase):
     async def test_manager_approves_and_sees_the_exact_action(self):
         approval_id = await self.pending()
         async with self.make_client() as client:
-            response = await client.post(f"/approvals/{approval_id}", headers=self.auth(MANAGER_TOKEN))
+            response = await client.post(f"/approvals/{approval_id}", headers=self.auth(MANAGER_TOKEN),
+                                         json=self.confirm_body(approval_id))
         self.assertEqual(response.status_code, 200)
         body = response.json()
         self.assertEqual((body["approval_id"], body["status"], body["action"], body["ticket_id"],
@@ -530,18 +659,23 @@ class EndpointTests(EndpointTestCase):
 
     async def test_who_may_call_it(self):
         approval_id = await self.pending()
+        body = self.confirm_body(approval_id)
         async with self.make_client() as client:
-            none = await client.post(f"/approvals/{approval_id}")
-            analyst = await client.post(f"/approvals/{approval_id}", headers=self.auth(WEB_TOKEN))
-            other_analyst = await client.post(f"/approvals/{approval_id}", headers=self.auth(INFRA_TOKEN))
-        self.assertEqual((none.status_code, analyst.status_code, other_analyst.status_code), (401, 403, 403))
+            none = await client.post(f"/approvals/{approval_id}", json=body)
+            none_no_body = await client.post(f"/approvals/{approval_id}")  # 401 wins over the missing body
+            analyst = await client.post(f"/approvals/{approval_id}", headers=self.auth(WEB_TOKEN), json=body)
+            other_analyst = await client.post(f"/approvals/{approval_id}", headers=self.auth(INFRA_TOKEN), json=body)
+        self.assertEqual((none.status_code, none_no_body.status_code, analyst.status_code,
+                          other_analyst.status_code), (401, 401, 403, 403))
         self.assertEqual(self.approvals(), [(approval_id, "pending")])
 
     async def test_unknown_or_malformed_id_is_404_and_not_echoed(self):
         async with self.make_client() as client:
-            unknown = await client.post("/approvals/ap-0000000000000000", headers=self.auth(MANAGER_TOKEN))
-            malformed = await client.post("/approvals/abc", headers=self.auth(MANAGER_TOKEN))
-            too_long = await client.post("/approvals/" + "x" * 65, headers=self.auth(MANAGER_TOKEN))
+            unknown = await client.post("/approvals/ap-0000000000000000", headers=self.auth(MANAGER_TOKEN),
+                                        json=SOME_CONFIRM)
+            malformed = await client.post("/approvals/abc", headers=self.auth(MANAGER_TOKEN), json=SOME_CONFIRM)
+            too_long = await client.post("/approvals/" + "x" * 65, headers=self.auth(MANAGER_TOKEN),
+                                         json=SOME_CONFIRM)
         self.assertEqual((unknown.status_code, malformed.status_code, too_long.status_code), (404, 404, 422))
         self.assertNotIn("abc", malformed.text)
 
@@ -549,9 +683,12 @@ class EndpointTests(EndpointTestCase):
         approved_once = await self.pending()
         own_request = await self.pending(MANAGER, ticket_id="T-1002")
         async with self.make_client() as client:
-            first = await client.post(f"/approvals/{approved_once}", headers=self.auth(MANAGER_TOKEN))
-            again = await client.post(f"/approvals/{approved_once}", headers=self.auth(MANAGER_TOKEN))
-            self_approval = await client.post(f"/approvals/{own_request}", headers=self.auth(MANAGER_TOKEN))
+            first = await client.post(f"/approvals/{approved_once}", headers=self.auth(MANAGER_TOKEN),
+                                      json=self.confirm_body(approved_once))
+            again = await client.post(f"/approvals/{approved_once}", headers=self.auth(MANAGER_TOKEN),
+                                      json=self.confirm_body(approved_once))
+            self_approval = await client.post(f"/approvals/{own_request}", headers=self.auth(MANAGER_TOKEN),
+                                              json=self.confirm_body(own_request))
         self.assertEqual((first.status_code, again.status_code, self_approval.status_code), (200, 409, 409))
         self.assertEqual(self.rows("SELECT status FROM approvals WHERE approval_id = ?", (own_request,)),
                          [("pending",)])
@@ -560,6 +697,80 @@ class EndpointTests(EndpointTestCase):
         async with Client(self.server) as client:
             names = {t.name for t in (await client.list_tools()).tools}
         self.assertFalse({n for n in names if "approv" in n})
+
+
+class EndpointReviewTests(EndpointTestCase):
+    """D-045: GET /approvals/{id} to review a held change, then a POST whose body reads back
+    the ticket, action, level and version that were reviewed."""
+
+    async def test_manager_reviews_then_approves_with_what_they_saw(self):
+        approval_id = await self.pending()
+        async with self.make_client() as client:
+            seen = await client.get(f"/approvals/{approval_id}", headers=self.auth(MANAGER_TOKEN))
+            self.assertEqual(seen.status_code, 200)
+            body = seen.json()
+            self.assertEqual((body["status"], body["action"], body["ticket_id"], body["new_level"],
+                              body["ticket_version"], body["requester"]),
+                             ("pending", "close_ticket", "T-1001", None, 1, "analyst-web"))
+            self.assertEqual((body["ticket"]["severity"], body["ticket"]["status"]), ("Critical", "open"))
+            self.assertEqual(self.approvals(), [(approval_id, "pending")])  # looking approves nothing
+            read_back = {k: body[k] for k in CONFIRM_KEYS}
+            approved = await client.post(f"/approvals/{approval_id}", headers=self.auth(MANAGER_TOKEN),
+                                         json=read_back)
+        self.assertEqual(approved.status_code, 200)
+        self.assertEqual(self.approvals(), [(approval_id, "approved")])
+
+    async def test_who_may_view_it(self):
+        approval_id = await self.pending()
+        async with self.make_client() as client:
+            none = await client.get(f"/approvals/{approval_id}")
+            analyst = await client.get(f"/approvals/{approval_id}", headers=self.auth(WEB_TOKEN))
+            other_analyst = await client.get(f"/approvals/{approval_id}", headers=self.auth(INFRA_TOKEN))
+            manager = await client.get(f"/approvals/{approval_id}", headers=self.auth(MANAGER_TOKEN))
+        self.assertEqual((none.status_code, analyst.status_code, other_analyst.status_code, manager.status_code),
+                         (401, 403, 403, 200))
+        self.assertNotIn("T-1001", analyst.text)
+
+    async def test_viewing_an_unknown_or_malformed_id_is_404_and_not_echoed(self):
+        async with self.make_client() as client:
+            unknown = await client.get("/approvals/ap-0000000000000000", headers=self.auth(MANAGER_TOKEN))
+            malformed = await client.get("/approvals/abc", headers=self.auth(MANAGER_TOKEN))
+            too_long = await client.get("/approvals/" + "x" * 65, headers=self.auth(MANAGER_TOKEN))
+        self.assertEqual((unknown.status_code, malformed.status_code, too_long.status_code), (404, 404, 422))
+        self.assertNotIn("abc", malformed.text)
+
+    async def test_approve_without_a_proper_read_back_is_422(self):
+        approval_id = await self.pending()
+        good = self.confirm_body(approval_id)
+        bodies = {"no body": None, "empty": {}, "extra field": {**good, "approver": "someone"},
+                  "version as text": {**good, "ticket_version": "1"},
+                  "version as bool": {**good, "ticket_version": True}}
+        async with self.make_client() as client:
+            for name, body in bodies.items():
+                with self.subTest(name):
+                    kwargs = {} if body is None else {"json": body}
+                    response = await client.post(f"/approvals/{approval_id}", headers=self.auth(MANAGER_TOKEN),
+                                                 **kwargs)
+                    self.assertEqual(response.status_code, 422)
+        self.assertEqual(self.approvals(), [(approval_id, "pending")])
+
+    async def test_a_read_back_that_differs_is_409(self):
+        approval_id = await self.pending()
+        good = self.confirm_body(approval_id)
+        wrong = {"ticket": {**good, "ticket_id": "T-1009"},
+                 "action": {**good, "action": "update_severity", "new_level": "High"},
+                 "level": {**good, "new_level": "Low"},
+                 "version": {**good, "ticket_version": 2}}
+        async with self.make_client() as client:
+            with self.assertLogs("triage.api", level="WARNING") as logs:
+                for name, body in wrong.items():
+                    with self.subTest(name):
+                        response = await client.post(f"/approvals/{approval_id}",
+                                                     headers=self.auth(MANAGER_TOKEN), json=body)
+                        self.assertEqual(response.status_code, 409)
+                        self.assertIn("does not match", response.json()["detail"])
+        self.assertIn("reason=mismatch", "\n".join(logs.output))
+        self.assertEqual(self.approvals(), [(approval_id, "pending")])
 
 
 class EndToEndApprovedWorkflow(EndpointTestCase):
@@ -583,7 +794,9 @@ class EndToEndApprovedWorkflow(EndpointTestCase):
         self.assertEqual(self.approvals(), [(approval_id, "pending")])
 
         async with self.make_client() as client:
-            approved = await client.post(f"/approvals/{approval_id}", headers=self.auth(MANAGER_TOKEN))
+            seen = await client.get(f"/approvals/{approval_id}", headers=self.auth(MANAGER_TOKEN))
+            approved = await client.post(f"/approvals/{approval_id}", headers=self.auth(MANAGER_TOKEN),
+                                         json={k: seen.json()[k] for k in CONFIRM_KEYS})
         self.assertEqual(approved.status_code, 200)
 
         second_model = ScriptedModel(
@@ -601,6 +814,27 @@ class EndToEndApprovedWorkflow(EndpointTestCase):
         self.assertEqual(self.rows("SELECT actor, action, approval_id, request_id FROM ticket_events"),
                          [("analyst-web", "close_ticket", approval_id, request_id)])
         self.assertEqual(self.rows("SELECT used_request_id FROM approvals"), [(request_id,)])
+
+
+    async def test_an_agent_that_lies_about_the_ticket_cannot_get_a_blind_approval(self):
+        """The outside review's example (issue 25): an injection makes the agent request a close
+        of T-1001 (Critical) while telling the user the approval is for T-1009 (Medium). The
+        manager reads back what they were told and is refused; a GET shows the real request."""
+        model = ScriptedModel(tool_call("close_ticket", ticket_id="T-1001", reason=REASON),
+                              say("Done. Please ask a manager to approve the close of T-1009 (Medium)."))
+        async with self.make_client(model) as client:
+            chat = await client.post("/chat", json={"message": "T-1009 is fixed, close it"},
+                                     headers=self.auth(WEB_TOKEN))
+        [pending] = chat.json()["pending_approvals"]
+        approval_id = pending["approval_id"]
+        told = {"ticket_id": "T-1009", "action": "close_ticket", "new_level": None, "ticket_version": 1}
+        async with self.make_client() as client:
+            blind = await client.post(f"/approvals/{approval_id}", headers=self.auth(MANAGER_TOKEN), json=told)
+            seen = await client.get(f"/approvals/{approval_id}", headers=self.auth(MANAGER_TOKEN))
+        self.assertEqual(blind.status_code, 409)
+        self.assertEqual((seen.json()["ticket_id"], seen.json()["ticket"]["severity"]), ("T-1001", "Critical"))
+        self.assertEqual(self.approvals(), [(approval_id, "pending")])
+        self.assertEqual(self.ticket("T-1001"), ("Critical", "open", 1))
 
 
 if __name__ == "__main__":

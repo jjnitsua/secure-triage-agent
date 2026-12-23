@@ -1,11 +1,11 @@
-"""Agent service (Phase 2, plan task 3; approvals Phase 4): POST /chat and POST /approvals/{id}.
+"""Agent service (Phase 2, plan task 3; approvals Phase 4): POST /chat, GET and POST /approvals/{id}.
 
 Run (from the repo folder; the MCP tool server and Ollama must be running, and
 TRIAGE_SIGNING_KEY must be set to the same value the tool server uses):
   uvicorn app.main:create_default_app --factory --host 127.0.0.1 --port 8001
 Settings: TRIAGE_MCP_URL (default http://127.0.0.1:8000/mcp), TRIAGE_MODEL (default
 qwen2.5:7b), TRIAGE_USERS (users file), TRIAGE_SYSTEM_PROMPT (prompt file), TRIAGE_DB (the
-working database, used only by POST /approvals; the same file the tool server uses).
+working database, used only by /approvals; the same file the tool server uses).
 
 Identity: the only thing that decides who the caller is, is the bearer token, looked up in
 the users file (app/auth.py). The body of /chat holds only `message`; any other field,
@@ -24,11 +24,17 @@ X-Request-ID response header (also on a 503), so a test can tie each recorded ch
 request that caused it. The ID carries no meaning and is not a credential.
 
 Approvals (Phase 4). POST /approvals/{id} is the only way to approve a held change, and no
-agent tool reaches it. It needs a manager's token (401 without a token, 403 for anyone
-else), then the store's approve() decides: 404 for an unknown or malformed ID (never echoed),
-409 with a short plain reason when the request cannot be approved (already approved or used,
-the manager's own request, expired, the ticket changed), 200 with the exact action read from
-the approval record, not from any model text. When a chat creates approval requests, the
+agent tool reaches it. Both approval endpoints need a manager's token (401 without a token,
+403 for anyone else) and give 404 for an unknown or malformed ID (never echoed).
+GET /approvals/{id} (D-045) shows the stored request and the ticket as it is now, and changes
+nothing. The POST body must read back what the manager reviewed, {"ticket_id", "action",
+"new_level", "ticket_version"} (422 if missing, with extra fields or wrong types); the store's
+approve() then decides: 409 with a short plain reason when the read-back differs from the
+stored request or the request cannot be approved (already approved or used, the manager's own
+request, expired, the ticket changed), 200 with the exact action read from the approval
+record, not from any model text. The read-back is the fix for a blind approval: an agent
+that requests one change while describing another cannot get it approved by a manager who
+approves what they were told. When a chat creates approval requests, the
 /chat response lists them in `pending_approvals`, taken from the tool server's structured
 results by server code, so the user gets the ID even if the model does not repeat it.
 """
@@ -46,7 +52,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from fastapi import Depends, FastAPI, HTTPException, Response  # noqa: E402
 from fastapi import Path as PathParam  # noqa: E402
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer  # noqa: E402
-from pydantic import BaseModel, ConfigDict, StringConstraints  # noqa: E402
+from pydantic import BaseModel, ConfigDict, StrictInt, StringConstraints  # noqa: E402
 
 from app.agent import (McpToolGateway, ModelClient, ModelUnavailable, OllamaModelClient,  # noqa: E402
                        ToolServerUnavailable, run_agent)
@@ -64,6 +70,15 @@ log = logging.getLogger("triage.api")
 class ChatIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     message: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=MAX_MESSAGE_CHARS)]
+
+
+class ConfirmIn(BaseModel):
+    """The manager's read-back of the reviewed request (D-045). The store compares it exactly."""
+    model_config = ConfigDict(extra="forbid", strict=True)
+    ticket_id: Annotated[str, StringConstraints(max_length=32)]
+    action: Annotated[str, StringConstraints(max_length=32)]
+    new_level: Annotated[str, StringConstraints(max_length=16)] | None = None
+    ticket_version: StrictInt
 
 
 class ToolCallOut(BaseModel):
@@ -88,6 +103,7 @@ class ChatOut(BaseModel):
 # What the manager is told when an approval is refused (409). The manager is a person using a
 # separate endpoint, not the model, so a plain reason helps without helping an attacker.
 REFUSED_DETAIL = {
+    "mismatch": "This does not match the stored request. Review it again (GET /approvals/{id}).",
     "not_pending": "This request was already approved or used.",
     "self_approval": "You cannot approve your own request.",
     "expired": "This request has expired.",
@@ -141,8 +157,24 @@ def create_app(model: ModelClient, gateway: McpToolGateway, users: TokenDirector
                        tool_calls=[ToolCallOut(name=r.name, arguments=r.arguments, ok=r.ok)
                                    for r in result.tool_calls])
 
+    @app.get("/approvals/{approval_id}")
+    async def review(approval_id: Annotated[str, PathParam(max_length=64)],
+                     principal: Annotated[Principal, Depends(current_principal)]) -> dict[str, Any]:
+        """Show a held change before approving it (D-045). Read-only."""
+        if principal.role != "manager":
+            log.warning("approvals_view user=%s outcome=forbidden", principal.user_id)
+            raise HTTPException(status_code=403, detail="Forbidden")
+        try:
+            details = await asyncio.to_thread(store.get_approval, db, approval_id)
+        except store.ApprovalNotFound:
+            log.info("approvals_view user=%s outcome=not_found", principal.user_id)
+            raise HTTPException(status_code=404, detail="Approval not found") from None
+        log.info("approvals_view user=%s approval=%s outcome=viewed status=%s", principal.user_id,
+                 approval_id, details["status"])
+        return details
+
     @app.post("/approvals/{approval_id}")
-    async def approve(approval_id: Annotated[str, PathParam(max_length=64)],
+    async def approve(approval_id: Annotated[str, PathParam(max_length=64)], body: ConfirmIn,
                       principal: Annotated[Principal, Depends(current_principal)]) -> dict[str, Any]:
         """Approve a held change. A separate endpoint the agent cannot reach (there is no approval tool)."""
         if principal.role != "manager":
@@ -150,7 +182,8 @@ def create_app(model: ModelClient, gateway: McpToolGateway, users: TokenDirector
             raise HTTPException(status_code=403, detail="Forbidden")
         try:
             # the store blocks on the database lock for up to a few seconds; keep the event loop free
-            details = await asyncio.to_thread(store.approve, db, approval_id, principal.user_id, principal.role)
+            details = await asyncio.to_thread(store.approve, db, approval_id, principal.user_id, principal.role,
+                                              confirm=body.model_dump())
         except store.ApprovalNotFound:
             log.info("approvals user=%s outcome=not_found", principal.user_id)
             raise HTTPException(status_code=404, detail="Approval not found") from None

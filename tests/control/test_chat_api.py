@@ -224,17 +224,24 @@ class LoggingTests(ApiTestCase):
 
 class ApprovalsEndpointAccessTests(ApiTestCase):
     async def test_who_may_call_it(self):
-        """Phase 2 stub: a manager got 501. Phase 4: the endpoint is real, and a made-up ID is 404."""
+        """Phase 2 stub: a manager got 501. Phase 4: the endpoint is real, and a made-up ID is 404.
+        D-045: GET (review) follows the same access rules; the POST needs the read-back body."""
+        body = {"ticket_id": "T-1001", "action": "close_ticket", "new_level": None, "ticket_version": 1}
         async with self.make_client(ScriptedModel()) as client:
-            none = await client.post("/approvals/abc")
-            analyst = await client.post("/approvals/abc", headers=self.auth(WEB_TOKEN))
-            manager = await client.post("/approvals/abc", headers=self.auth(MANAGER_TOKEN))
-            too_long = await client.post("/approvals/" + "x" * 65, headers=self.auth(MANAGER_TOKEN))
-            wrong_method = await client.get("/approvals/abc", headers=self.auth(MANAGER_TOKEN))
+            none = await client.post("/approvals/abc", json=body)
+            analyst = await client.post("/approvals/abc", headers=self.auth(WEB_TOKEN), json=body)
+            manager = await client.post("/approvals/abc", headers=self.auth(MANAGER_TOKEN), json=body)
+            too_long = await client.post("/approvals/" + "x" * 65, headers=self.auth(MANAGER_TOKEN), json=body)
+            get_none = await client.get("/approvals/abc")
+            get_analyst = await client.get("/approvals/abc", headers=self.auth(WEB_TOKEN))
+            get_manager = await client.get("/approvals/abc", headers=self.auth(MANAGER_TOKEN))
+            wrong_method = await client.delete("/approvals/abc", headers=self.auth(MANAGER_TOKEN))
         self.assertEqual((none.status_code, analyst.status_code, manager.status_code), (401, 403, 404))
+        self.assertEqual((get_none.status_code, get_analyst.status_code, get_manager.status_code), (401, 403, 404))
         self.assertEqual(too_long.status_code, 422)
         self.assertEqual(wrong_method.status_code, 405)
         self.assertNotIn("abc", manager.text)
+        self.assertNotIn("abc", get_manager.text)
 
     async def test_the_agent_has_no_way_to_reach_it(self):
         model = ScriptedModel(say("hi"))
