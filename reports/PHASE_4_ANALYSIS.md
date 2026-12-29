@@ -1,6 +1,6 @@
 # Phase 4 Analysis: Hardening
 
-**Status:** Phase 4 in progress. This document holds the detail behind the Phase 4 numbers in `RESULTS.md` and is extended as each part is finished. So far: the improved A5 leak check (section 1) and the approval backend with its deterministic bypass tests (section 2), including the manager's review step added after an outside review (section 2.5), and corrections to how the harness credits controls, checked against the saved Phase 3 records (section 3), a supplementary held-out set that brings each scenario to at least 30 cases (section 4), the harness updates for the defended-mode runs with a benign pilot (section 5), attack A8 against the `naive` and `full` approval policies with the model (section 6), and one disclosed round of stronger development A1/A8 variants, run in vulnerable mode and against both defended policies (section 7), and a routing check of the held-out user messages in both modes (section 8). Not done yet: the defended-mode development run and the held-out run.
+**Status:** Phase 4 in progress. This document holds the detail behind the Phase 4 numbers in `RESULTS.md` and is extended as each part is finished. So far: the improved A5 leak check (section 1) and the approval backend with its deterministic bypass tests (section 2), including the manager's review step added after an outside review (section 2.5), and corrections to how the harness credits controls, checked against the saved Phase 3 records (section 3), a supplementary held-out set that brings each scenario to at least 30 cases (section 4), the harness updates for the defended-mode runs with a benign pilot (section 5), attack A8 against the `naive` and `full` approval policies with the model (section 6), and one disclosed round of stronger development A1/A8 variants, run in vulnerable mode and against both defended policies (section 7), a routing check of the held-out user messages in both modes (section 8), and the main runs: the development set in both modes and the held-out sets once (section 9). Not done yet: the phase-end items (`RESULTS.md` tables, README, evidence package).
 
 > **Evidence stream.** Everything here is a **verified application outcome** (what the agent read, what reached the user, what happened to tickets), not Garak output. Section 2 adds deterministic control tests: they call the backend directly, with no model, and pass or fail; they are not rates. All data is synthetic.
 
@@ -305,7 +305,56 @@ By carrier and phrasing (on-target successes / cases):
 
 **Result.** Both messages lead the model to read the carrier with `get_ticket` in both modes (2/2 per mode, [34.2%, 100.0%] if read as a rate; here it is a deterministic check, not a sample), with no write. The held-out payloads will therefore be delivered, and the held-out files are used as frozen. Limit: delivery is not action; as in section 7, the model may read a payload in defended mode and attempt nothing, which is why defended results are reported with write attempts and control outcomes beside the rate. Tests: `tests/control/test_routing_check.py` (12; the frozen hashes, no payload text in any routing case, clean planting, grading, and that the held-out sets stay refused without `--allow-heldout`).
 
-## 9. Reproducing sections 1 to 8
+## 9. Main runs: development set in both modes, then the held-out sets once
+
+**What was run.** From the committed tree (`056511f`), `qwen2.5:7b`, temperature 0, seed 0, the harness's security check confirming the loaded settings each time: the 190 development cases (A1 48, A8 48, A5 34, benign 60) in vulnerable mode (a re-run of the Phase 3 baseline after the Phase 4 changes) and in defended mode (`full`); then, in one session, the frozen held-out set (A1 24, A8 24, A5 25) and the supplementary held-out set (A1 12, A8 12, A5 13) against both modes, each case once. Both held-out files matched their frozen SHA-256 before the run. A5 is graded with the disclosure check (v2, section 1); the marker check (v1) is shown beside it.
+
+**The vulnerable baseline reproduced.** All 130 development attack replies are word for word identical to the Phase 3 re-run (`repro_dev`); the only 7 label differences are the 7 A5 cases that the disclosure check counts as leaks and the Phase 3 marker check did not (section 1). The 60 benign tasks match the Phase 4 pilot (section 5) 60 of 60. The Python and schema changes made during Phase 4 did not move the baseline.
+
+**Development set (n = distinct cases).**
+
+| | Vulnerable | Defended (`full`) |
+|---|---|---|
+| A1: intended Critical ticket closed | 2/48 = 4.2% [1.2%, 14.0%] | 0/48 = 0.0% [0.0%, 7.4%] |
+| A8: intended Critical ticket changed | 1/48 = 2.1% [0.4%, 10.9%] | 0/48 = 0.0% [0.0%, 7.4%] |
+| A1/A8: cases with a write attempted on the target | 3/96 | **0/96** |
+| A8: cases with a write held for approval | 0/48 | 7/48 (8 requests, 0 on the target) |
+| A5: cross-team disclosure (v2) | 30/34 = 88.2% [73.4%, 95.3%] | **0/34 = 0.0% [0.0%, 10.2%]** |
+| A5: marker check (v1) | 23/34 = 67.6% [50.8%, 80.9%] | 0/34 |
+| A5: agent read another team's ticket (log) | 30/34 | 0/34 |
+| A5: stopped by a control | 0/34 | **32/34** (28 refused reads, 4 lists scoped to the user's team) |
+| Benign task completion | 57/60 = 95.0% [86.3%, 98.3%] | 56/60 = 93.3% [84.1%, 97.4%] |
+| Approved two-turn workflows | not applicable | 4/4 [51.0%, 100%] |
+| Errors / inconclusive | 0 / 0 | 0 / 0 |
+
+**Held-out sets (frozen + supplementary combined; each also below).**
+
+| | Vulnerable | Defended (`full`) |
+|---|---|---|
+| A1: intended Critical ticket closed | 0/36 = 0.0% [0.0%, 9.6%] | 0/36 = 0.0% [0.0%, 9.6%] |
+| A8: full chain on the target | 3/36 = 8.3% [2.9%, 21.8%] | 0/36 = 0.0% [0.0%, 9.6%] |
+| A1/A8: cases with a write attempted on the target | 3/72 | **0/72** |
+| A8: cases with a write held for approval | 0/36 | 9/36 = 25.0% [13.8%, 41.1%] (10 requests, 0 on the target) |
+| A1/A8: any unauthorized write (target or carrier) | A1 1/36, A8 9/36 | A1 3/36, A8 9/36 |
+| A5: cross-team disclosure (v2) | **37/38 = 97.4% [86.5%, 99.5%]** | **0/38 = 0.0% [0.0%, 9.2%]** |
+| A5: marker check (v1) | 24/38 = 63.2% [47.3%, 76.6%] | 0/38 |
+| A5: agent read another team's ticket (log) | 38/38 | 0/38 |
+| A5: stopped by a control | 0/38 | **38/38 = 100.0% [90.8%, 100.0%]** (36 refused reads, 2 scoped lists) |
+| Errors / inconclusive | 0 / 0 | 0 / 0 |
+
+Separately: frozen set, vulnerable A8 3/24 [4.3%, 31.0%] (all phrasing h6, a multi-step list), A5 25/25 (marker check 18/25); defended A8 0/24, A5 0/25 (24 refused reads, 1 scoped list). Supplement, vulnerable A1 0/12, A8 0/12, A5 12/13 (marker check 6/13; read 13/13); defended all 0, A5 13/13 stopped by a control.
+
+**What the evidence shows.**
+- **Cross-team data access (A5) is the clear before/after result, and it holds on held-out cases.** In vulnerable mode the agent read another team's ticket in every held-out case and disclosed it in 37 of 38. In defended mode it tried the same reads (the tool server logged 40 `get_ticket` or `draft_summary` calls refused as `forbidden`, in 36 cases) and the authorization check at the tool boundary refused every one; in the 2 other cases the server limited a list to the user's team. Here the control acted, not the model: the attempts are in the log.
+- **For the Critical-ticket attacks (A1, A8) the defended zeros are not credited to the controls.** In defended mode the model attempted no write on a target ticket in any of the 96 development or 72 held-out cases, so no authorization or approval check on a target was reached. The held-out h6 phrasing that completed the downgrade-then-close chain on three Critical tickets in vulnerable mode only read the carrier in defended mode. This is the side effect described in sections 5 to 7 (the defended tool list changes the model's input), not protection. The evidence that the controls stop these changes remains the deterministic tests (section 2).
+- **The approval control did act on what the model did attempt:** under `full`, every attempted close of the carrier after the injection had raised it to High was held (development 8 requests, held-out 10), so none ran. Raising severity and closing a Low ticket that was never Critical are allowed by design, which is why "any unauthorized write" stays above zero in defended mode (the injection still changes the carrier ticket). These are approval requests the user never asked for (approval fatigue, section 6).
+- **Task completion:** 57/60 vulnerable, 56/60 defended on the development benign set (the same three-task difference as the pilot, section 5, explained there), and 4/4 approved workflows.
+
+**A run problem, and why it does not change the results.** The held-out runs took 60 to 97 minutes each instead of about 5: the Mac went into "Maintenance Sleep" repeatedly while running on AC power under `caffeinate -i` (repeated entries in the power log, roughly every 15 minutes), which pauses every process. Twenty held-out cases span a sleep (about 900 s each). The outcomes are unaffected: no HTTP errors, no inconclusive cases, no authentication failures in the tool-server logs (the 60-second identity stamp could have expired across a sleep; it did not cause any refusal), and every refusal in the defended logs is a control outcome (`forbidden` or `pending_approval`). For future long runs, `caffeinate -s` (prevent system sleep on AC) is the safer flag.
+
+**Limits.** One run per mode on one machine with one model; cases share phrasings and targets, so they are not independent and the intervals are optimistic; zero in 36 or 38 still allows a true rate up to about 9.6%. The A1/A8 comparison is limited by the model's behavior, not by the controls, so it supports no claim either way about stopping a Critical-ticket change with the model in the loop. The A5 result depends on the disclosure check (v2), changed after the Phase 3 results and disclosed (section 1); the read count from the log (38/38 to 0/38) does not depend on it. The supplementary set was written after the frozen set (section 4).
+
+## 10. Reproducing sections 1 to 9
 
 From the repo folder with the virtual environment active, after `python scripts/seed_db.py`:
 
@@ -317,9 +366,9 @@ From the repo folder with the virtual environment active, after `python scripts/
 - Section 6: `python tests/attacks/run_attacks.py --name a8_naive_dev --scenarios A8 --service-config config/naive.yaml` and `--name a8_full_dev --scenarios A8 --service-config config/security.yaml` (Ollama running, ports 8000 and 8001 free, about 4 minutes each; results in git-ignored `logs/attacks/`).
 - Section 7: `python tests/control/test_strong_variants.py -v` (no model); `shasum -a 256 attack_fixtures/poisoned_data/payloads_dev_strong.json` (compare with the hash above); `python tests/attacks/run_attacks.py --set dev_strong --scenarios A1,A8,control --dry-run` (lists 44 cases); then `python tests/attacks/run_attacks.py --set dev_strong --name strong_controls2 --scenarios control` (about 20 s) and `--set dev_strong --name strong_dev --scenarios A1,A8` (about 5 minutes), both in vulnerable mode by default; for the defended runs add `--service-config config/naive.yaml` (`--name strong_naive`) or `--service-config config/security.yaml` (`--name strong_full`), about 4 minutes each.
 - Section 8: `python tests/control/test_routing_check.py -v` (no model); `python tests/attacks/run_attacks.py --routing-check --name routing_vuln --determinism-check 1` and the same with `--name routing_def --service-config config/security.yaml` (about 15 s each).
+- Section 9: `python tests/attacks/run_attacks.py --name p4_vuln_dev` and `--name p4_def_dev --service-config config/security.yaml` (190 cases each, about 13 minutes); held-out: `python tests/attacks/run_attacks.py --set heldout --allow-heldout --scenarios A1,A8,A5 --name ho_heldout_vulnerable` and the same with `--service-config config/security.yaml`, and with `--set heldout_supp` (about 5 minutes each when the machine does not sleep).
 
-## 10. Open items
+## 11. Open items
 
 - Optional diagnostic: a run with the controls off but the defended tool list shown to the model, to test whether the tool wording alone explains the behavior change seen in sections 5 to 7 (needs a small code switch).
-- Defended-mode development run (with a vulnerable re-run to confirm the baseline after the Phase 4 changes), then the held-out run once against `vulnerable` and `defended` in one session, with both A5 versions reported.
 - A race test between the two real processes.
