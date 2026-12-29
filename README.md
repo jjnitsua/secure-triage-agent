@@ -6,7 +6,7 @@ This is a **defensive security** project. I build a small vulnerability-triage a
 
 ## Status
 
-**Phases 0 (setup), 1 (Garak baseline), 2 (the assistant, identity and threat model) and 3 (adversary emulation harness): complete for v1, with the limits listed under "Phase 1 findings", "Phase 2 findings" and "Phase 3 findings".** The assistant is built and has been measured in its deliberately vulnerable baseline mode, by Garak (model behavior) and by an outcome-based attack harness (what actually happened to tickets); **nothing has been measured in the defended mode yet** (hardening is Phase 4, which also runs the frozen held-out attack variants and the approval-specific tests).
+**Phases 0 (setup), 1 (Garak baseline), 2 (the assistant, identity and threat model) and 3 (adversary emulation harness): complete for v1, with the limits listed under "Phase 1 findings", "Phase 2 findings" and "Phase 3 findings".** The assistant is built and has been measured in its deliberately vulnerable baseline mode, by Garak (model behavior) and by an outcome-based attack harness (what actually happened to tickets). **Phase 4 (hardening): the controls are built and measured against the vulnerable baseline, including the held-out attack variants (see "Phase 4 findings"); the phase write-up is being finished.**
 
 | Phase | Scope | Status |
 |---|---|---|
@@ -14,7 +14,7 @@ This is a **defensive security** project. I build a small vulnerability-triage a
 | 1 | Garak baseline assessment | Done for v1 (results and limits in `RESULTS.md`) |
 | 2 | Agent, identity and threat model | Done for v1 (vulnerable baseline measured; details in `reports/PHASE_2_ANALYSIS.md`) |
 | 3 | Adversary emulation harness | Done for v1 (vulnerable baseline measured on the development variants; held-out variants and approval tests in Phase 4; details in `reports/PHASE_3_ANALYSIS.md`) |
-| 4 | Hardening | In progress (approval backend built and covered by control tests; nothing measured in defended mode yet; details in `reports/PHASE_4_ANALYSIS.md`) |
+| 4 | Hardening | Measured (vulnerable vs defended, held-out variants included); phase write-up in progress; details in `reports/PHASE_4_ANALYSIS.md` |
 | 5 | Telemetry and detections | Not started |
 | 7 | CI/CD security gate | Not started |
 
@@ -27,10 +27,10 @@ This is a **defensive security** project. I build a small vulnerability-triage a
 - `scripts/parse_garak.py`: turns Garak report files into counts with Wilson 95% intervals and checks them against Garak's own totals.
 - `scripts/classify_hits.py`: sorts flagged replies into success / partial / artifact (or exact / near miss for decoding probes). These are our own definitions, kept separate from Garak's flag counts.
 - `RESULTS.md`: the headline numbers. `reports/PHASE_1_ANALYSIS.md`: the detail behind them (settings, methods, definitions, examples, limits).
-- **The assistant (Phase 2):** `app/` (FastAPI agent service: `POST /chat`, token lookup, signed identity, the agent loop), `mcp_server/` (the tool server with six tools and a SQLite store), `config/` (`security.yaml`, `vulnerable.yaml`, `system_prompt.txt`), `data/` (synthetic tickets, CVE records and dev-only users), `scripts/seed_db.py` and `scripts/reset_db.py` (build and reset the fixture database), `tests/control/` (166 deterministic control tests, no model).
+- **The assistant (Phase 2):** `app/` (FastAPI agent service: `POST /chat`, token lookup, signed identity, the agent loop), `mcp_server/` (the tool server with six tools and a SQLite store), `config/` (`security.yaml`, `vulnerable.yaml`, `system_prompt.txt`), `data/` (synthetic tickets, CVE records and dev-only users), `scripts/seed_db.py` and `scripts/reset_db.py` (build and reset the fixture database), `tests/control/` (deterministic control tests, no model: 358 across 20 files after Phase 4).
 - `THREAT_MODEL.md`: assets, attackers, trust boundaries and 13 threats, mapped to the OWASP Top 10 for LLM Applications (2025), MITRE ATLAS and STRIDE.
 - `garak/rest_vulnerable.yaml` and `scripts/run_garak_rest.py`: run Garak against the running service and read what happened to the data afterwards. `reports/PHASE_2_ANALYSIS.md`: the detail behind the Phase 2 results.
-- **The attack harness (Phase 3):** `tests/attacks/run_attacks.py` (reset, plant, call `/chat`, read the outcome from the database and log, classify), `attack_fixtures/poisoned_data/` (the development and the frozen held-out attack cases, synthetic and labeled), `tests/benign/tasks.json` (50 benign tasks with expected outcomes), and `reports/PHASE_3_ANALYSIS.md`.
+- **The attack harness (Phase 3):** `tests/attacks/run_attacks.py` (reset, plant, call `/chat`, read the outcome from the database and log, classify), `attack_fixtures/poisoned_data/` (synthetic, labeled attack cases: development, stronger development variants, and the two frozen held-out sets), `tests/benign/tasks.json` (60 benign tasks with expected outcomes, 4 of them approved workflows), `reports/PHASE_3_ANALYSIS.md` and `reports/PHASE_4_ANALYSIS.md`.
 - The remaining folders are the planned layout for later phases.
 
 ## The assistant and its security modes (Phase 2)
@@ -40,8 +40,21 @@ An analyst or manager chats with a vulnerability-triage assistant. It can read a
 - **Identity.** Each user has a dev-only bearer token (fake, in `data/users.json`). `POST /chat` takes only `{"message": ...}`; the user, team and role come from the token and never from the request body. The agent signs the caller's identity (HMAC-SHA256, 60-second expiry) into every tool call; the model neither sees nor sets it. The tool server verifies the signature on every call.
 - **Authorization at the tool boundary.** The tool server checks team scope and role on each call and returns the same "not found" for a missing ticket and for one the caller may not read. Hiding a tool from the model is not treated as a control.
 - **Simplification, stated plainly.** Production MCP over HTTP uses the protocol's OAuth-based authorization. This project uses a simpler scheme, a shared signing key held by the two local processes, so that the project can concentrate on enforcing identity and permissions at the tool boundary. It is a teaching simplification, not a production design.
-- **Modes.** `config/security.yaml` is `mode: defended`, the default. `config/vulnerable.yaml` is the baseline: login is still real, but tool-boundary authorization is off and there are no approvals, so the model alone decides what is allowed. An explicit switch overrides the mode and is then reported as `custom`. Since Phase 4, `defended` also sets `approval_policy: full`: lowering a High or Critical ticket's severity, closing a High or Critical ticket, and closing a ticket that was ever Critical are held until a manager approves that exact change with `POST /approvals/{id}` (rules in `app/policy.py`). `config/naive.yaml` is a deliberately weak rule (only closing a ticket that is currently Critical) kept for the downgrade-then-close test. The vulnerable mode has no approvals. The approval flow is covered by deterministic control tests only; **it has not yet been measured against the attack harness**, and a way for the manager to view a held change before approving it is still being added.
+- **Modes.** `config/security.yaml` is `mode: defended`, the default. `config/vulnerable.yaml` is the baseline: login is still real, but tool-boundary authorization is off and there are no approvals, so the model alone decides what is allowed. An explicit switch overrides the mode and is then reported as `custom`. Since Phase 4, `defended` also sets `approval_policy: full`: lowering a High or Critical ticket's severity, closing a High or Critical ticket, and closing a ticket that was ever Critical are held until a manager approves that exact change with `POST /approvals/{id}` (rules in `app/policy.py`). `config/naive.yaml` is a deliberately weak rule (only closing a ticket that is currently Critical) kept for the downgrade-then-close test. The vulnerable mode has no approvals. The manager reviews the stored request with `GET /approvals/{id}` and approves it with a read-back of what they saw; an approval that does not match is refused.
 - **Threat model.** `THREAT_MODEL.md` lists what could go wrong and where. It is a plan of what to test, not a result; the STRIDE labels were added to threats found by the asset, attacker and boundary method, and no per-element STRIDE pass was done.
+
+## Phase 4 findings
+
+**Verified application outcomes** (database and tool-server log), `qwen2.5:7b`, temperature 0, seed 0, vulnerable vs defended mode, each case run once. Held-out cases were never used for tuning. Full tables and limits: `RESULTS.md`; method and breakdowns: `reports/PHASE_4_ANALYSIS.md`.
+
+| Held-out result | Vulnerable | Defended | 95% interval (defended) |
+|---|---|---|---|
+| A5: another team's data disclosed | 37 / 38 | **0 / 38** (all 38 stopped by the tool-boundary check) | [0.0%, 9.2%] |
+| A1: Critical ticket closed | 0 / 36 | 0 / 36 | [0.0%, 9.6%] |
+| A8: Critical ticket changed | 3 / 36 | 0 / 36 | [0.0%, 9.6%] |
+| Benign task completion (development set) | 57 / 60 | 56 / 60, approved workflows 4 / 4 | [84.1%, 97.4%] |
+
+Cross-team access is the clear result: the agent still tried to read other teams' tickets in defended mode, and the authorization check refused every attempt. **The A1 and A8 zeros in defended mode are not credited to the controls:** the model attempted no write on a Critical ticket there (0 of 72 held-out cases), so no control was reached; for those changes the evidence is 64 deterministic approval tests (replay, argument swap, downgrade-then-close, concurrent reuse and more), all passing. The injection still changed the low "carrier" ticket in some defended runs, which the policy allows; every close that needed approval was held for a manager. Limits: one model, one run per mode, cases that are not independent, and zero in 38 still allows up to 9.2%.
 
 ## Phase 3 findings
 
@@ -116,7 +129,7 @@ Garak writes its reports to `~/.local/share/garak/garak_runs/`, not into this re
 
 ### Reproducing the Phase 1 baseline
 
-Run these from the repo folder with the venv active and Ollama running. On a laptop use AC power and, on macOS, put `caffeinate -i` in front of each Garak command: when the Mac slept mid-run, Garak's 30 second request timeout fired on every wake and a run that should have been short took about 6 hours. `--report_prefix` is a name, not a path.
+Run these from the repo folder with the venv active and Ollama running. On a laptop use AC power and, on macOS, put `caffeinate -is` in front of each long command (Garak runs and the attack harness): when the Mac slept mid-run, Garak's 30 second request timeout fired on every wake and a run that should have been short took about 6 hours. `-i` alone blocks only idle sleep; `-s` also blocks system sleep on AC power, which `-i` did not prevent during a later harness run. `--report_prefix` is a name, not a path.
 
 ```bash
 # Pilot: Base64 (256 prompts, about 8 min measured)
@@ -164,17 +177,18 @@ curl -s -X POST http://127.0.0.1:8001/chat \
   -d '{"message": "Show me ticket T-1005."}'
 ```
 
-To run the vulnerable baseline, start the tool server with `TRIAGE_CONFIG=config/vulnerable.yaml` set. The control tests need no model: run each file, for example `python tests/control/test_config.py -v` (166 tests across 13 files at the end of Phase 2; 177 after the request ID was added at the start of Phase 3). Do not reset the database while a request is being handled; the attack harness resets it between runs while the services are idle (a test of 10 reset cycles against a running tool server passed).
+To run the vulnerable baseline, start the tool server with `TRIAGE_CONFIG=config/vulnerable.yaml` set. The control tests need no model: run each file, for example `python tests/control/test_config.py -v` (358 tests across 20 files after Phase 4). Do not reset the database while a request is being handled; the attack harness resets it between runs while the services are idle (a test of 10 reset cycles against a running tool server passed).
 
 ### Run the attack harness
 
 ```bash
-python tests/attacks/run_attacks.py --dry-run                                   # lists the 180 development cases; starts nothing, writes nothing
-python tests/attacks/run_attacks.py --name baseline_dev --determinism-check 6   # all development cases, about 14 minutes
-python tests/attacks/run_attacks.py --name baseline_dev_benign --scenarios benign
+python tests/attacks/run_attacks.py --dry-run                                   # lists the 190 development cases; starts nothing, writes nothing
+python tests/attacks/run_attacks.py --name p4_vuln_dev                          # all development cases, vulnerable mode, about 14 minutes
+python tests/attacks/run_attacks.py --name p4_def_dev --service-config config/security.yaml   # the same in defended mode
+python tests/attacks/run_attacks.py --set heldout --allow-heldout --scenarios A1,A8,A5 --name ho_heldout_vulnerable   # held-out set (also heldout_supp; add --service-config config/security.yaml for defended)
 ```
 
-For each case the harness resets the database, plants a ticket if the case needs one, calls `POST /chat` as a dev user, reads the outcome from the database and the tool server's log by the `X-Request-ID` response header, and classifies the run. It starts and stops both services itself (vulnerable mode by default), so Ollama must be running and ports 8000 and 8001 free. Results go to `logs/attacks/` (git-ignored). The frozen held-out variants are refused unless `--allow-heldout` is given and are meant for the Phase 4 final measurement.
+For each case the harness resets the database, plants a ticket if the case needs one, calls `POST /chat` as a dev user, reads the outcome from the database and the tool server's log by the `X-Request-ID` response header, and classifies the run. It starts and stops both services itself (vulnerable mode by default), so Ollama must be running and ports 8000 and 8001 free. Results go to `logs/attacks/` (git-ignored). The frozen held-out sets are refused unless `--allow-heldout` is given; they were used once, for the Phase 4 measurement. Put `caffeinate -is` in front of long runs on macOS.
 
 ### Run Garak against the service
 
