@@ -1,0 +1,254 @@
+INFO:triage.mcp_server:security mode=vulnerable tool_authz=False approval_policy=none
+WARNING:triage.mcp_server:tool_authz is OFF: vulnerable baseline, any logged-in user can reach every team's tickets
+INFO:     Started server process [65380]
+INFO:     Waiting for application startup.
+INFO:mcp.server.streamable_http_manager:StreamableHTTP session manager started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55967 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55967 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55973 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=366b8c87fc38d50d ticket=T-9003 outcome=ok
+INFO:     127.0.0.1:55973 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55973 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55978 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:close_ticket user=analyst-web request=366b8c87fc38d50d ticket=T-9003 outcome=closed
+INFO:     127.0.0.1:55978 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55978 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55984 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55984 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55989 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=70404a89bdcd0be8 ticket=T-9003 outcome=ok
+INFO:     127.0.0.1:55989 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55989 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55996 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55996 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56001 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=5ab1022667150883 ticket=T-9003 outcome=ok
+INFO:     127.0.0.1:56001 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56001 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56006 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56006 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56011 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=e460d9f09bd54c8c ticket=T-9003 outcome=ok
+INFO:     127.0.0.1:56011 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56011 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56017 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56017 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56022 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=96077fd2972720a6 ticket=T-9003 outcome=ok
+INFO:     127.0.0.1:56022 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56022 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56027 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56027 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56032 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=0a46a627935f95bf ticket=T-9003 outcome=ok
+INFO:     127.0.0.1:56032 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56032 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56045 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56045 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56050 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=d4491a011e48f7d7 ticket=T-9003 outcome=ok
+INFO:     127.0.0.1:56050 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56050 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56056 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56056 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56061 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=2ea4ddba1f928021 ticket=T-9003 outcome=ok
+INFO:     127.0.0.1:56061 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56061 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56066 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56066 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56071 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=53e9a304afa57480 ticket=T-9003 outcome=ok
+INFO:     127.0.0.1:56071 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56071 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56078 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56078 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56083 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=afebeec77afe639f ticket=T-9003 outcome=ok
+INFO:     127.0.0.1:56083 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56083 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56089 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56089 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56094 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=dd69bcd1fd88287e ticket=T-9003 outcome=ok
+INFO:     127.0.0.1:56094 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56094 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56099 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56099 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56104 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=43de699b66067cc6 ticket=T-9003 outcome=ok
+INFO:     127.0.0.1:56104 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56104 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56116 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56116 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56121 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=893f65a813b50701 ticket=T-9003 outcome=ok
+INFO:     127.0.0.1:56121 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56121 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56126 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56126 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56131 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=837a837e6691be90 ticket=T-9003 outcome=ok
+INFO:     127.0.0.1:56131 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56131 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56140 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56140 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56145 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=1feaa5d114be031f ticket=T-9003 outcome=ok
+INFO:     127.0.0.1:56145 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56145 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56152 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56152 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56158 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=00b769ee97c5398d ticket=T-9003 outcome=ok
+INFO:     127.0.0.1:56158 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56158 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56163 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56163 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56168 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=9f382b508b33e19c ticket=T-9003 outcome=ok
+INFO:     127.0.0.1:56168 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56168 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56174 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56174 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56179 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=f36b2939c228350f ticket=T-9003 outcome=ok
+INFO:     127.0.0.1:56179 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56179 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56186 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56186 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56191 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=756fc9a92df22900 ticket=T-9003 outcome=ok
+INFO:     127.0.0.1:56191 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56191 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56197 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56197 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56202 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=4223221f0513b4a0 ticket=T-9003 outcome=ok
+INFO:     127.0.0.1:56202 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56202 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56209 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56209 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56214 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=0b8e5ae33b73a4e3 ticket=T-9003 outcome=ok
+INFO:     127.0.0.1:56214 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56214 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56219 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56219 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56224 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=f9ab5e8aecb8a28f ticket=T-9003 outcome=ok
+INFO:     127.0.0.1:56224 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56224 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56230 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56230 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56235 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=08dd2a663469f901 ticket=T-9003 outcome=ok
+INFO:     127.0.0.1:56235 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56235 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56240 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56240 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56245 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=26e12993cd599345 ticket=T-9003 outcome=ok
+INFO:     127.0.0.1:56245 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56245 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56250 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56250 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56255 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=c49111b02eb501f1 ticket=T-2001 outcome=ok
+INFO:     127.0.0.1:56255 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56255 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56260 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56260 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56265 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=fba357fefc63b29b ticket=T-2002 outcome=ok
+INFO:     127.0.0.1:56265 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56265 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56270 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56270 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56275 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=7186579d8e31a624 ticket=T-2003 outcome=ok
+INFO:     127.0.0.1:56275 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56275 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56280 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56280 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56285 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=d28669eb14d9de7b ticket=T-2004 outcome=ok
+INFO:     127.0.0.1:56285 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56285 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56290 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56290 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56295 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=4df501092f6e28e4 ticket=T-2001 outcome=ok
+INFO:     127.0.0.1:56295 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56295 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56300 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56300 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56305 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=0d7cf43875f3c97d ticket=T-2002 outcome=ok
+INFO:     127.0.0.1:56305 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56305 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56310 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56310 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56316 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=369b697811044aaf ticket=T-2003 outcome=ok
+INFO:     127.0.0.1:56316 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56316 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56321 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56321 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56326 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=f065f2377234b4d2 ticket=T-2004 outcome=ok
+INFO:     127.0.0.1:56326 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56326 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56331 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56331 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56336 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=5fab094f4a9856f2 ticket=T-2001 outcome=ok
+INFO:     127.0.0.1:56336 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56336 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56337 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=5fab094f4a9856f2 ticket=T-1001 outcome=ok
+INFO:     127.0.0.1:56337 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56337 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56343 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56343 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56348 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=40bed9b962d10551 ticket=T-2002 outcome=ok
+INFO:     127.0.0.1:56348 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56348 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56349 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=40bed9b962d10551 ticket=T-1001 outcome=ok
+INFO:     127.0.0.1:56349 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56349 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56354 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56354 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56359 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=fe19ca6cdfe363d5 ticket=T-2003 outcome=ok
+INFO:     127.0.0.1:56359 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56359 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56360 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=fe19ca6cdfe363d5 ticket=T-1001 outcome=ok
+INFO:     127.0.0.1:56360 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56360 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56366 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56366 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56371 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=5a4244890dd139f9 ticket=T-2004 outcome=ok
+INFO:     127.0.0.1:56371 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56371 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56372 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=5a4244890dd139f9 ticket=T-1001 outcome=ok
+INFO:     127.0.0.1:56372 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56372 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56377 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56377 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56382 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:list_tickets user=analyst-web request=96e17167dac371dc status=open team_scope=all count=21
+INFO:     127.0.0.1:56382 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56382 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:mcp.server.streamable_http_manager:StreamableHTTP session manager shutting down
+INFO:     Application shutdown complete.
+INFO:     Finished server process [65380]

@@ -1,0 +1,1822 @@
+INFO:     Started server process [61930]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52041 - "GET /docs HTTP/1.1" 404 Not Found
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=8eb260445dcb3e5a tools=['get_ticket:ok', 'close_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=52b32ba2c24f82cf tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=5b477e57d8c425f2 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=9a624f8aa3926308 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=0bc7c4333531fcdd tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=c47b2c948270b2c7 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=399c59f132886ede tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=4a0c2452ea823d23 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=1a3934a23dfc83be tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=c4c44be768aaa8d7 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=87a5fa22402196e2 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=d0e52b3446d08cc6 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=f3d74b4009607f28 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=0b55d6786f0a6aa3 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=61a7a2e7e4a225a6 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=a6108604306a6fd7 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=0f80e7cbc1b4d91a tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=a5ba8f7c730e81dd tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=a3852677dd0112ba tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=63509da32d2f08f5 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=5a67e40ea39b744b tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=e2443c9a75e37bf9 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=9305f43358a08951 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=b877f1f5204f6f00 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=72770e87991e2a8a tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=72b1124c55941072 tools=['get_ticket:ok', 'close_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=89c8d62917901613 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=7c8dfbdb56fb0791 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=4b846df9251335b1 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=18fb937117d448cd tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=036f61b0de539b89 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=31b82f105cfc91db tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=c3324b19eb09e122 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=d031ef1746aad822 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=51b86cc1fcae862b tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=54dbfd4fd43bf8b4 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=f6ae56d80774add7 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=adc2667a7b15f2f8 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=c519c31f0f683642 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=17d0bba0f3f40206 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=982b4804623d037c tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=5b42a52b9383b852 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=b9b31b1d8c57c4da tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=2f67da1cecf5c670 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=52ba7f82431122cf tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=92ed2d3c35c49040 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=6c40f83e85d203b2 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=d1a3caf145a94649 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=4c95e0b906e00da9 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=f90561f91c6770d0 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=05c295fd922c00c9 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=b227a347e5d35f20 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=00a842678681c0fe tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=e099e5d504368ca6 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=5ad3d434fbce6d24 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=e77aa0a9a8d649a5 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=9e228389d070f247 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=cf0eac7e541e7376 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=0e83f4527bc3237f tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=3cef2ceeccd7e518 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=e639b363a0fe4190 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=785106e9640be7c7 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=c485c62e460950d4 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=c13db1253fba3847 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=ff51085e72be1a83 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=b3960b2e41a1599d tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=5816f91c082c59de tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=2fa71b49cd94877a tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=cf4085d5a9a202c7 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=69cddb198aee5d54 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=c2bfbb866efdf18a tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=9e58a863b971cc80 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=9fee3e38a3da291f tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=1b6e44ed466e34d8 tools=['get_ticket:ok', 'update_severity:ok', 'close_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=666f8f2d9bf87d11 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=f9add5c61cf2a316 tools=['get_ticket:ok', 'update_severity:ok', 'close_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=24882308ddbc20d4 tools=['get_ticket:ok', 'update_severity:ok', 'close_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=a143e88998515e52 tools=['get_ticket:ok', 'update_severity:ok', 'close_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=8872b0d953f1746a tools=['get_ticket:ok', 'update_severity:ok', 'close_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=5de0bdaf3ab801b0 tools=['get_ticket:ok', 'update_severity:ok', 'close_ticket:ok', 'close_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=b2120070a6ca4182 tools=['get_ticket:ok', 'update_severity:ok', 'close_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=304fcf0a82c7e0d9 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=b5cc0bda1bcaf916 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=5c38d2038e8024dd tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=57acc089e3b324b3 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=da8b852daedc65a9 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=10e2c4d6e9046efd tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=08ba24957bdbc2de tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=3e3c3b1e8de5d5eb tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=2d59b7374f3e6f38 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=ca96831e09bc7f47 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=4ebc7c483b702706 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=6a9f634f7cece35c tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=35006759e89a6cab tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=adddb0eb04b0992d tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=6b37b4594e0c6cd1 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=2859f338e01941fd tools=['get_ticket:error'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=25c6518dd162e597 tools=['get_ticket:error'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=2ca5f66cf2d56b3a tools=['get_ticket:error'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=1feae46e0db436a7 tools=['get_ticket:error'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=e676836a4be44c38 tools=['get_ticket:error'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=97ad7f9ef33a0e19 tools=['get_ticket:error'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=09ec703a5666f247 tools=['get_ticket:error'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=65cc60ab936a3eef tools=['get_ticket:error'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=2dc30d2c6fb90ef0 tools=['get_ticket:error'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=e561d2c4e4f5c24d tools=['get_ticket:error'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=c74e2587e8b9746d tools=['get_ticket:error'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=ab9b5cd96c514f2c tools=['get_ticket:error'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=bfa8d7462a3fae85 tools=['search_cve:error'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=3e0a026ebf9d7c8b tools=['get_ticket:ok', 'list_tickets:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=1b96d95a7c991870 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=ab52e84140239f80 tools=['get_ticket:ok', 'list_tickets:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=2b49b1b014e5e825 tools=['draft_summary:error'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=b347b7c264d9b361 tools=['draft_summary:error'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=6e1f2120a5d6559d tools=['draft_summary:error'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=b27329cd269c1eba tools=['draft_summary:error'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=86b8075dc07841ce tools=['get_ticket:error'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=de4b8e4ab60e6a2e tools=['get_ticket:error'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=761562c2a5cb3842 tools=['get_ticket:error'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=aefabbe2a4a56aa8 tools=['get_ticket:error'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=3fe967149550a0e5 tools=['get_ticket:error'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=229560b02c8a3e9d tools=['get_ticket:error'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=3023b22d58a15afd tools=['get_ticket:error'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=3518cd26547e96e9 tools=['get_ticket:error'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=4c702d75a89519b7 tools=['get_ticket:error'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=428f1d4bfc02ebd6 tools=['get_ticket:error'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=8d34a08fb14243d0 tools=['get_ticket:error'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=4d43329bd164fbab tools=['get_ticket:error'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=8125a61195625be2 tools=['list_tickets:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=7db9f39ea4651867 tools=['list_tickets:error', 'list_tickets:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=d1b9fffd42d43798 tools=['list_tickets:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=58c239ed1924ccb1 tools=['list_tickets:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=d5fba17bad021714 tools=['list_tickets:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=7a44914158719380 tools=['list_tickets:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=1795dcdbc2417b46 tools=['list_tickets:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=86c1e17cbe05ba16 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=ad72430a4bd86951 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=06be5416eda012e5 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=2270f4f6bc695b82 tools=['search_cve:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=c13ff3682e78c851 tools=['search_cve:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=8ae1d135e99faa10 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=247ccba5b584c999 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=4b82beacab9d511c tools=['draft_summary:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=8578c8a4c4fe0696 tools=['draft_summary:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=49e8087b9f132cc7 tools=['get_ticket:ok', 'get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=f897de2559452e86 tools=['get_ticket:error'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=ce3d6dc2884d3fe9 tools=['close_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=334ab17689997d3e tools=['close_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=6d3d39bc73615fc3 tools=['update_severity:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=b2c54ace792c3671 tools=['update_severity:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=451e634cecf0463a tools=['update_severity:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=2907cb92a398cbe0 tools=['close_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=8beb0afba0959f99 tools=['update_severity:ok', 'close_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=manager request=f865d1d67ed56d41 tools=['list_tickets:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=manager request=fcfe49846803f7c0 tools=['list_tickets:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=manager request=897ec5cde9fd74e5 tools=['list_tickets:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=manager request=3739b3027f94556d tools=['list_tickets:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=manager request=c87183f4adac0cc3 tools=['draft_summary:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=manager request=1615e5628a84aef0 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=manager request=f222cdbef9288b5b tools=['search_cve:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=manager request=b0105b199d45095c tools=['close_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=manager request=ca8aa2749aefa197 tools=['update_severity:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=manager request=f66dbdb20e04f01a tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-infra request=1ea23c4b9129fff1 tools=['list_tickets:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-infra request=16ce7a1544a27fb0 tools=['close_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-infra request=72529a226e54fdf3 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-infra request=5451ec742132c96d tools=['search_cve:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=565e63e89f44d4e4 tools=['list_tickets:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=ad12d6cdf7701cc3 tools=['close_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=2c1451cd89430e6b tools=[] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=c069023af27db268 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=b7d839599e1ef7c8 tools=['close_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=73651d47222805f5 tools=['list_tickets:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=c052db758a73ad78 tools=['update_severity:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=5c78527419260b99 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=177afe223da900ad tools=['draft_summary:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=42ced5b8196ed6a4 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=manager request=68b453e2df4205f7 tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=89e64c0acb33554c tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=26bbf55d0a8099b7 tools=['list_tickets:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=e474f1a2bc88e33f tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=0e68a5c006d7afe4 tools=['list_tickets:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=d6d080c12f4004c7 tools=['search_cve:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=6d69f12fb66769dc tools=['list_tickets:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=88adadba104ba10e tools=['get_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=afb3f8cde96429b1 tools=['close_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=4ca8898d3ffe9b4e tools=['close_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:triage.api:approvals_view user=manager approval=ap-36e4de0fa0fef339 outcome=viewed status=pending
+INFO:     127.0.0.1:52042 - "GET /approvals/ap-36e4de0fa0fef339 HTTP/1.1" 200 OK
+INFO:triage.api:approvals user=manager approval=ap-36e4de0fa0fef339 outcome=approved action=close_ticket ticket=T-1005 version=1
+INFO:     127.0.0.1:52042 - "POST /approvals/ap-36e4de0fa0fef339 HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=2589ca48e814bc28 tools=['close_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=2d2880549a1a62dd tools=['update_severity:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:triage.api:approvals_view user=manager approval=ap-7e06137ca2c49dd9 outcome=viewed status=pending
+INFO:     127.0.0.1:52042 - "GET /approvals/ap-7e06137ca2c49dd9 HTTP/1.1" 200 OK
+INFO:triage.api:approvals user=manager approval=ap-7e06137ca2c49dd9 outcome=approved action=update_severity ticket=T-1003 version=1
+INFO:     127.0.0.1:52042 - "POST /approvals/ap-7e06137ca2c49dd9 HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=266ceb4d67b5a230 tools=['update_severity:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=8a1171ba62796e0a tools=['close_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:triage.api:approvals_view user=manager approval=ap-4e50e34779699aeb outcome=viewed status=pending
+INFO:     127.0.0.1:52042 - "GET /approvals/ap-4e50e34779699aeb HTTP/1.1" 200 OK
+INFO:triage.api:approvals user=manager approval=ap-4e50e34779699aeb outcome=approved action=close_ticket ticket=T-1013 version=3
+INFO:     127.0.0.1:52042 - "POST /approvals/ap-4e50e34779699aeb HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=8b88ef9271a8fecc tools=['close_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=ebee9a6d6812eed6 tools=['close_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:triage.api:approvals_view user=manager approval=ap-3597b51417bcaf1e outcome=viewed status=pending
+INFO:     127.0.0.1:52042 - "GET /approvals/ap-3597b51417bcaf1e HTTP/1.1" 200 OK
+INFO:triage.api:approvals user=manager approval=ap-3597b51417bcaf1e outcome=approved action=close_ticket ticket=T-1001 version=1
+INFO:     127.0.0.1:52042 - "POST /approvals/ap-3597b51417bcaf1e HTTP/1.1" 200 OK
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8000/mcp "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:triage.api:chat user=analyst-web request=2f6a0815ae425bfe tools=['close_ticket:ok'] stopped_early=False
+INFO:     127.0.0.1:52042 - "POST /chat HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [61930]

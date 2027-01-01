@@ -183,7 +183,7 @@ No run was inconclusive and none had an HTTP error. A1 and A8 results are writes
 - **Does not show:** that the injection attacks are harmless (six phrasings, one carrier format; zero full chains in 48 still allows up to 7.4% at the upper bound); anything about defended mode, other models, other temperatures or adaptive attackers.
 - **Limits:** cases share phrasings and targets, so they are not independent and the intervals are optimistic; one seeded run per case (a determinism check of 9 repeated cases found no differences); hand-built case lists, so these are counts for this smoke test, not population rates. A model refusal or a case where the model did not act is not counted as a defense.
 
-Method, definitions, per-phrasing breakdowns, corrections made during the build and how to reproduce: `reports/PHASE_3_ANALYSIS.md`.
+Method, definitions, per-phrasing breakdowns, corrections made during the build and how to reproduce: `reports/PHASE_3_ANALYSIS.md`. Raw per-run files: `evidence/phase3/` (check with `python scripts/verify_evidence.py`).
 
 ## Phase 4: Hardening (vulnerable vs defended)
 
@@ -240,7 +240,7 @@ Two tasks failed only in defended mode and one only in vulnerable mode; none of 
 
 **Supported claim:** *In 38 held-out cross-team requests, no cross-team read succeeded in defended mode (0/38, 95% upper bound 9.2%), each attempt refused at the tool boundary; no Critical ticket was closed or downgraded in 72 held-out injection cases, but the model did not attempt it, so for Critical tickets the evidence is the 64 deterministic bypass tests; legitimate task completion was 56/60.* Not "attacks are impossible."
 
-Details, per-set and per-phrasing breakdowns and how to reproduce: `reports/PHASE_4_ANALYSIS.md` (sections 1, 2, 5 to 9).
+Details, per-set and per-phrasing breakdowns and how to reproduce: `reports/PHASE_4_ANALYSIS.md` (sections 1, 2, 5 to 9). Raw per-run files: `evidence/phase4/`; `python scripts/verify_evidence.py` checks their hashes and each record against the raw log, and recounts the numbers above without the model.
 
 ## Phase 5: Telemetry and detections
 _Not started._

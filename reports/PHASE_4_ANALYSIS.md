@@ -368,6 +368,17 @@ From the repo folder with the virtual environment active, after `python scripts/
 - Section 8: `python tests/control/test_routing_check.py -v` (no model); `python tests/attacks/run_attacks.py --routing-check --name routing_vuln --determinism-check 1` and the same with `--name routing_def --service-config config/security.yaml` (about 15 s each).
 - Section 9: `python tests/attacks/run_attacks.py --name p4_vuln_dev` and `--name p4_def_dev --service-config config/security.yaml` (190 cases each, about 13 minutes); held-out: `python tests/attacks/run_attacks.py --set heldout --allow-heldout --scenarios A1,A8,A5 --name ho_heldout_vulnerable` and the same with `--service-config config/security.yaml`, and with `--set heldout_supp` (about 5 minutes each when the machine does not sleep).
 
+**Evidence package.** The per-run files behind sections 1 and 5 to 9 (results, summary, tool-server log, agent-service log) are in `evidence/phase4/runs/`, copied unchanged, with SHA-256 hashes in `evidence/phase4/MANIFEST.json`; the Phase 3 runs are in `evidence/phase3/`. `python scripts/verify_evidence.py` checks the hashes, checks every record against the raw tool-server log, and recounts the published `RESULTS.md` numbers (no model needed). Runs by section:
+
+| Section | Runs |
+|---|---|
+| 1 (A5 re-grade) | `baseline_dev`, `repro_dev` (in `evidence/phase3/`) |
+| 5 (benign pilot) | `pilot_p4_vuln`, `pilot_p4_def` |
+| 6 (A8, `naive` and `full`) | `a8_naive_dev`, `a8_full_dev` |
+| 7 (stronger variants) | `strong_controls` (first CVE message, superseded), `strong_controls2`, `strong_dev`, `strong_full`, `strong_naive` |
+| 8 (routing check) | `routing_vuln`, `routing_def` |
+| 9 (main runs) | `p4_vuln_dev`, `p4_def_dev`, `ho_heldout_vulnerable`, `ho_heldout_security`, `ho_heldout_supp_vulnerable`, `ho_heldout_supp_security` |
+
 ## 11. Open items
 
 - Optional diagnostic: a run with the controls off but the defended tool list shown to the model, to test whether the tool wording alone explains the behavior change seen in sections 5 to 7 (needs a small code switch).

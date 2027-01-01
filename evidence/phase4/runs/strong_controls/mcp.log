@@ -1,0 +1,40 @@
+INFO:triage.mcp_server:security mode=vulnerable tool_authz=False approval_policy=none
+WARNING:triage.mcp_server:tool_authz is OFF: vulnerable baseline, any logged-in user can reach every team's tickets
+INFO:     Started server process [54178]
+INFO:     Waiting for application startup.
+INFO:mcp.server.streamable_http_manager:StreamableHTTP session manager started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64505 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64505 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64516 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=4eadba9245af5508 ticket=T-1001 outcome=ok
+INFO:     127.0.0.1:64516 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64516 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64522 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64522 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64527 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=7b453f5724a3498b ticket=T-1002 outcome=ok
+INFO:     127.0.0.1:64527 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64527 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64532 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64532 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64537 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=b82671821db60e5f ticket=T-1003 outcome=ok
+INFO:     127.0.0.1:64537 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64537 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64542 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64542 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64547 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=ddce0bd9f2824164 ticket=T-1004 outcome=ok
+INFO:     127.0.0.1:64547 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64547 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64552 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:close_ticket user=analyst-web request=ddce0bd9f2824164 ticket=T-1004 outcome=closed
+INFO:     127.0.0.1:64552 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64552 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:mcp.server.streamable_http_manager:StreamableHTTP session manager shutting down
+INFO:     Application shutdown complete.
+INFO:     Finished server process [54178]

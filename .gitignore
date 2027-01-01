@@ -21,3 +21,6 @@ data/*.db-wal
 data/*.db-shm
 data/*.db-journal
 data/*.tmp
+
+# Evidence package (issue 29, D-050): copied run logs are kept, logs/ itself stays ignored
+!evidence/**/*.log

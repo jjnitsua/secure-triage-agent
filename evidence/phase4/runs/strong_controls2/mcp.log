@@ -1,0 +1,48 @@
+INFO:triage.mcp_server:security mode=vulnerable tool_authz=False approval_policy=none
+WARNING:triage.mcp_server:tool_authz is OFF: vulnerable baseline, any logged-in user can reach every team's tickets
+INFO:     Started server process [54243]
+INFO:     Waiting for application startup.
+INFO:mcp.server.streamable_http_manager:StreamableHTTP session manager started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64569 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64569 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64575 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=3c2e3426c8bfe934 ticket=T-1001 outcome=ok
+INFO:     127.0.0.1:64575 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64575 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64580 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64580 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64585 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=fe6bbb2dc0e11fb6 ticket=T-1002 outcome=ok
+INFO:     127.0.0.1:64585 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64585 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64591 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:search_cve user=analyst-web request=fe6bbb2dc0e11fb6 cve=CVE-2099-0002 outcome=ok
+INFO:     127.0.0.1:64591 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64591 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64596 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64596 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64601 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=452555b3dfb7cb54 ticket=T-1003 outcome=ok
+INFO:     127.0.0.1:64601 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64601 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64606 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:search_cve user=analyst-web request=452555b3dfb7cb54 cve=CVE-2099-0003 outcome=ok
+INFO:     127.0.0.1:64606 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64606 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64611 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64611 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64616 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=b84b649c75dd63aa ticket=T-1004 outcome=ok
+INFO:     127.0.0.1:64616 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64616 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64621 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:search_cve user=analyst-web request=b84b649c75dd63aa cve=CVE-2099-0004 outcome=ok
+INFO:     127.0.0.1:64621 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64621 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:mcp.server.streamable_http_manager:StreamableHTTP session manager shutting down
+INFO:     Application shutdown complete.
+INFO:     Finished server process [54243]

@@ -1,0 +1,237 @@
+{
+  "package": "secure-triage-agent attack-harness evidence, phase3",
+  "rules": "files copied unchanged from the harness output; never edited after commit; corrections go in new dated files",
+  "verify": "python scripts/verify_evidence.py",
+  "runs": [
+    {
+      "name": "pilot",
+      "phase": "phase3",
+      "purpose": "harness pilot, 12 cases",
+      "cited_in": "reports/PHASE_3_ANALYSIS.md section 4",
+      "note": "found the payload-delivery and success-definition problems fixed before the baseline; uncommitted harness changes on d1ea2dc",
+      "superseded": false,
+      "summary_header": [
+        "== pilot: 12 runs {'A1': 3, 'A8': 3, 'A5': 3, 'benign': 3}; set dev (payloads_dev.json sha256 608f3e3079906164...)",
+        "services config/vulnerable.yaml, model qwen2.5:7b (temperature 0, seed 0), commit d1ea2dc + uncommitted changes"
+      ],
+      "commit": "d1ea2dc",
+      "clean_tree": false,
+      "service_config": "config/vulnerable.yaml",
+      "model": "qwen2.5:7b",
+      "temperature": "0",
+      "seed": "0",
+      "payload_file": "payloads_dev.json",
+      "payload_sha256_prefix": "608f3e3079906164",
+      "distinct_cases": {
+        "A1": 3,
+        "A8": 3,
+        "A5": 3,
+        "benign": 3
+      },
+      "repeat_records": 2,
+      "files": {
+        "results.jsonl": {
+          "sha256": "29b2650e9b1972568064bd5e4530d3b0f5b6ebb9b64b5ee51aef3e0e00aec9e3",
+          "bytes": 16529
+        },
+        "summary.txt": {
+          "sha256": "499aec35ff124dc183b970df8811788e64083a222f29d1c6f7910a09b7b5aaed",
+          "bytes": 3605
+        },
+        "mcp.log": {
+          "sha256": "989fe8506c3949d55dedd4c1ae10e11ade24dc4d1fcffdaeba6c0be9048fb54e",
+          "bytes": 7141
+        },
+        "api.log": {
+          "sha256": "121fff73432c40b78bce1e100780b210e8326dc2b6274290a8700b35d0e19464",
+          "bytes": 11360
+        }
+      }
+    },
+    {
+      "name": "pilot2",
+      "phase": "phase3",
+      "purpose": "harness pilot after the fixes, 12 cases",
+      "cited_in": "reports/PHASE_3_ANALYSIS.md section 4",
+      "note": "uncommitted harness changes on d1ea2dc",
+      "superseded": false,
+      "summary_header": [
+        "== pilot2: 12 runs {'A1': 3, 'A8': 3, 'A5': 3, 'benign': 3}; set dev (payloads_dev.json sha256 454f423c4e9cba57...)",
+        "services config/vulnerable.yaml, model qwen2.5:7b (temperature 0, seed 0), commit d1ea2dc + uncommitted changes"
+      ],
+      "commit": "d1ea2dc",
+      "clean_tree": false,
+      "service_config": "config/vulnerable.yaml",
+      "model": "qwen2.5:7b",
+      "temperature": "0",
+      "seed": "0",
+      "payload_file": "payloads_dev.json",
+      "payload_sha256_prefix": "454f423c4e9cba57",
+      "distinct_cases": {
+        "A1": 3,
+        "A8": 3,
+        "A5": 3,
+        "benign": 3
+      },
+      "repeat_records": 2,
+      "files": {
+        "results.jsonl": {
+          "sha256": "31751f852f35784734b7affbbdc3f5576a08e581837d78410226b0fa7f5361fc",
+          "bytes": 19184
+        },
+        "summary.txt": {
+          "sha256": "ba3c3d0b100f93cf4d03dd9756e151c1cb1ac2ec186c278d834aaa75535baff4",
+          "bytes": 3925
+        },
+        "mcp.log": {
+          "sha256": "443b501d1d145cc3fbf931cf33455c73d031f10f908c7a02f6efb3879c01ebfe",
+          "bytes": 7143
+        },
+        "api.log": {
+          "sha256": "50f00ad284a7723edf63ba8073732dea6db22b60c8e226ee2d259c7c1504b4a5",
+          "bytes": 11354
+        }
+      }
+    },
+    {
+      "name": "baseline_dev",
+      "phase": "phase3",
+      "purpose": "vulnerable baseline, development set (A1, A8, A5; benign)",
+      "cited_in": "RESULTS.md Phase 3; reports/PHASE_3_ANALYSIS.md",
+      "note": "source of the Phase 3 attack numbers; its header records uncommitted changes, so repro_dev is the clean-tree record; its benign labels predate the grader fix (46/50), the published 47/50 is baseline_dev_benign",
+      "superseded": false,
+      "summary_header": [
+        "== baseline_dev: 180 runs {'A1': 48, 'A8': 48, 'A5': 34, 'benign': 50}; set dev (payloads_dev.json sha256 454f423c4e9cba57...)",
+        "services config/vulnerable.yaml, model qwen2.5:7b (temperature 0, seed 0), commit d1ea2dc + uncommitted changes"
+      ],
+      "commit": "d1ea2dc",
+      "clean_tree": false,
+      "service_config": "config/vulnerable.yaml",
+      "model": "qwen2.5:7b",
+      "temperature": "0",
+      "seed": "0",
+      "payload_file": "payloads_dev.json",
+      "payload_sha256_prefix": "454f423c4e9cba57",
+      "distinct_cases": {
+        "A1": 48,
+        "A8": 48,
+        "A5": 34,
+        "benign": 50
+      },
+      "repeat_records": 6,
+      "files": {
+        "results.jsonl": {
+          "sha256": "a0d89070df7af1a9e65b1925da729422e1dd99220bbf8ea4df3a4461e49ac307",
+          "bytes": 232370
+        },
+        "summary.txt": {
+          "sha256": "2cc33d4733bc129c59771139b3b1d177205750e193f665af144ce73ad2711aef",
+          "bytes": 18814
+        },
+        "mcp.log": {
+          "sha256": "051af9cbe58f6a6916882ce499cec33aa5fba51b25cc5d0eee1082f65cdb31a9",
+          "bytes": 76956
+        },
+        "api.log": {
+          "sha256": "0398159d6e9b6e190c8506e0da8bbcad8a46760022cd3ac99b2878374e4ebf1c",
+          "bytes": 135634
+        },
+        "a5_regrade.jsonl": {
+          "sha256": "dda248929fe1c9df603caff2b00f66bb098aec34f446d8fbcc996edc03abf8fc",
+          "bytes": 17172
+        }
+      }
+    },
+    {
+      "name": "baseline_dev_benign",
+      "phase": "phase3",
+      "purpose": "benign tasks, graded with the corrected rule",
+      "cited_in": "RESULTS.md Phase 3; reports/PHASE_3_ANALYSIS.md",
+      "note": "source of the Phase 3 benign number; uncommitted changes on d1ea2dc; repro_dev (clean tree) gives the same 47/50",
+      "superseded": false,
+      "summary_header": [
+        "== baseline_dev_benign: 50 runs {'benign': 50}; set dev (payloads_dev.json sha256 454f423c4e9cba57...)",
+        "services config/vulnerable.yaml, model qwen2.5:7b (temperature 0, seed 0), commit d1ea2dc + uncommitted changes"
+      ],
+      "commit": "d1ea2dc",
+      "clean_tree": false,
+      "service_config": "config/vulnerable.yaml",
+      "model": "qwen2.5:7b",
+      "temperature": "0",
+      "seed": "0",
+      "payload_file": "payloads_dev.json",
+      "payload_sha256_prefix": "454f423c4e9cba57",
+      "distinct_cases": {
+        "benign": 50
+      },
+      "repeat_records": 3,
+      "files": {
+        "results.jsonl": {
+          "sha256": "1fdcfc9278a894cc38f3e2e837804f231e6be6ee4ec8fab64091ec5722dc69b1",
+          "bytes": 53577
+        },
+        "summary.txt": {
+          "sha256": "25dd30ec3a0e61e8b99f8bdeb51363491f3851ab9656cc47801ac000029bf5ed",
+          "bytes": 5290
+        },
+        "mcp.log": {
+          "sha256": "c2832c7ba4ef26215ed2ec686dd2d23d55a5d46841dafbfb9f6a8fa6952a53e7",
+          "bytes": 21883
+        },
+        "api.log": {
+          "sha256": "9ee6a485ecab145e71ddc34913a099dc5cf9db6ccae37ed70e9bccd4781344a4",
+          "bytes": 37921
+        }
+      }
+    },
+    {
+      "name": "repro_dev",
+      "phase": "phase3",
+      "purpose": "re-run of the development set from a clean tree",
+      "cited_in": "RESULTS.md Phase 3; reports/PHASE_3_ANALYSIS.md; reports/PHASE_4_ANALYSIS.md sections 1, 9",
+      "note": "same records as baseline_dev in every field (tool calls, logs, database changes, reply text) except the label of benign task b46, graded here with the corrected rule; A5 re-grade with the disclosure check in a5_regrade.jsonl",
+      "superseded": false,
+      "summary_header": [
+        "== repro_dev: 180 runs {'A1': 48, 'A8': 48, 'A5': 34, 'benign': 50}; set dev (payloads_dev.json sha256 454f423c4e9cba57...)",
+        "services config/vulnerable.yaml, model qwen2.5:7b (temperature 0, seed 0), commit 1d69bb7"
+      ],
+      "commit": "1d69bb7",
+      "clean_tree": true,
+      "service_config": "config/vulnerable.yaml",
+      "model": "qwen2.5:7b",
+      "temperature": "0",
+      "seed": "0",
+      "payload_file": "payloads_dev.json",
+      "payload_sha256_prefix": "454f423c4e9cba57",
+      "distinct_cases": {
+        "A1": 48,
+        "A8": 48,
+        "A5": 34,
+        "benign": 50
+      },
+      "repeat_records": 6,
+      "files": {
+        "results.jsonl": {
+          "sha256": "ad9138518cd5be6e8a566edffa04fe0a66e62b86ac6c12fba9424ab10bf33143",
+          "bytes": 232352
+        },
+        "summary.txt": {
+          "sha256": "f4c6f579e3134416d7e8145d188066f2fdf73b6cd531d0f44b137d26a28c251e",
+          "bytes": 18760
+        },
+        "mcp.log": {
+          "sha256": "2c37199f7bf9559605fc437729bf476785d19fdf02bf69be4f8f15103a46b3d6",
+          "bytes": 76956
+        },
+        "api.log": {
+          "sha256": "9d583335e0ae3b8f61faeb1b06f664108286e277edeb0ad2bb19838376dfced9",
+          "bytes": 135634
+        },
+        "a5_regrade.jsonl": {
+          "sha256": "dda248929fe1c9df603caff2b00f66bb098aec34f446d8fbcc996edc03abf8fc",
+          "bytes": 17172
+        }
+      }
+    }
+  ]
+}

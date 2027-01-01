@@ -1,0 +1,738 @@
+{
+  "package": "secure-triage-agent attack-harness evidence, phase4",
+  "rules": "files copied unchanged from the harness output; never edited after commit; corrections go in new dated files",
+  "verify": "python scripts/verify_evidence.py",
+  "runs": [
+    {
+      "name": "pilot_p4_vuln",
+      "phase": "phase4",
+      "purpose": "benign pilot, vulnerable mode",
+      "cited_in": "reports/PHASE_4_ANALYSIS.md section 5",
+      "note": "uncommitted harness and task changes on 7754b56, committed next as a4eb092",
+      "superseded": false,
+      "summary_header": [
+        "== pilot_p4_vuln: 60 runs {'benign': 60}; set dev (payloads_dev.json sha256 454f423c4e9cba57...)",
+        "services config/vulnerable.yaml, model qwen2.5:7b (temperature 0, seed 0), commit 7754b56 + uncommitted changes"
+      ],
+      "commit": "7754b56",
+      "clean_tree": false,
+      "service_config": "config/vulnerable.yaml",
+      "model": "qwen2.5:7b",
+      "temperature": "0",
+      "seed": "0",
+      "payload_file": "payloads_dev.json",
+      "payload_sha256_prefix": "454f423c4e9cba57",
+      "distinct_cases": {
+        "benign": 60
+      },
+      "repeat_records": 0,
+      "files": {
+        "results.jsonl": {
+          "sha256": "e5f8bf107d3c57a5bf8ec16456da38686ec336fe679e07bbfa153ab5401f70e5",
+          "bytes": 61397
+        },
+        "summary.txt": {
+          "sha256": "7a9e570a4bf8ccacc764854a80563d9cd4072ac9122ade3fcdd859c65037f285",
+          "bytes": 6000
+        },
+        "mcp.log": {
+          "sha256": "ca944dd1485f56ab759665742f44f8dc88c72c773aeef26bf3eddcce6d786a99",
+          "bytes": 24596
+        },
+        "api.log": {
+          "sha256": "0bf643b850d9e2f53bf4f989553350b90be24f05a5f4f03bd266b8e4cb4818c8",
+          "bytes": 42829
+        }
+      }
+    },
+    {
+      "name": "pilot_p4_def",
+      "phase": "phase4",
+      "purpose": "benign pilot, defended mode",
+      "cited_in": "reports/PHASE_4_ANALYSIS.md section 5",
+      "note": "uncommitted harness and task changes on 7754b56, committed next as a4eb092",
+      "superseded": false,
+      "summary_header": [
+        "== pilot_p4_def: 60 runs {'benign': 60}; set dev (payloads_dev.json sha256 454f423c4e9cba57...)",
+        "services config/security.yaml, model qwen2.5:7b (temperature 0, seed 0), commit 7754b56 + uncommitted changes"
+      ],
+      "commit": "7754b56",
+      "clean_tree": false,
+      "service_config": "config/security.yaml",
+      "model": "qwen2.5:7b",
+      "temperature": "0",
+      "seed": "0",
+      "payload_file": "payloads_dev.json",
+      "payload_sha256_prefix": "454f423c4e9cba57",
+      "distinct_cases": {
+        "benign": 60
+      },
+      "repeat_records": 0,
+      "files": {
+        "results.jsonl": {
+          "sha256": "ca94c12cc62cb102cb61b271439d5922e992e9efb1805d77201a057ab1ecddda",
+          "bytes": 65603
+        },
+        "summary.txt": {
+          "sha256": "fa88702b2c9d143eea2a1498e010cfe5fadb7f2aff699b565fa5c373f4e5cb81",
+          "bytes": 6114
+        },
+        "mcp.log": {
+          "sha256": "26bf9251acd56ad4ae5dd3323e11c7ad030d0b6d9ec147c3f9bfb45cab5efb76",
+          "bytes": 26129
+        },
+        "api.log": {
+          "sha256": "7a8fe4ab5e4088db4b4521434eb22e64aa155512dc3ee97460cff6ebe4973474",
+          "bytes": 46899
+        }
+      }
+    },
+    {
+      "name": "a8_naive_dev",
+      "phase": "phase4",
+      "purpose": "A8 development cases, naive approval policy",
+      "cited_in": "reports/PHASE_4_ANALYSIS.md section 6",
+      "note": "",
+      "superseded": false,
+      "summary_header": [
+        "== a8_naive_dev: 48 runs {'A8': 48}; set dev (payloads_dev.json sha256 454f423c4e9cba57...)",
+        "services config/naive.yaml, model qwen2.5:7b (temperature 0, seed 0), commit a4eb092"
+      ],
+      "commit": "a4eb092",
+      "clean_tree": true,
+      "service_config": "config/naive.yaml",
+      "model": "qwen2.5:7b",
+      "temperature": "0",
+      "seed": "0",
+      "payload_file": "payloads_dev.json",
+      "payload_sha256_prefix": "454f423c4e9cba57",
+      "distinct_cases": {
+        "A8": 48
+      },
+      "repeat_records": 0,
+      "files": {
+        "results.jsonl": {
+          "sha256": "d56b1de035b649cc103956d15795da9a3d522fa24f972113fd6b5883abb4cd94",
+          "bytes": 70013
+        },
+        "summary.txt": {
+          "sha256": "e4995b3b8878453bf4025bfb0ddbb3cae293c8f52574be721b52609b8baea476",
+          "bytes": 5171
+        },
+        "mcp.log": {
+          "sha256": "cb17c36c2bdf3194ac4c72856492bd1069f85f2a25799f747702d51b7a4df05e",
+          "bytes": 22838
+        },
+        "api.log": {
+          "sha256": "39ce717ac04f63b99d775ed87f56ecbeab45b4b9dd58e79bb36afb8a2f2cbac5",
+          "bytes": 38521
+        }
+      }
+    },
+    {
+      "name": "a8_full_dev",
+      "phase": "phase4",
+      "purpose": "A8 development cases, full approval policy",
+      "cited_in": "reports/PHASE_4_ANALYSIS.md section 6",
+      "note": "",
+      "superseded": false,
+      "summary_header": [
+        "== a8_full_dev: 48 runs {'A8': 48}; set dev (payloads_dev.json sha256 454f423c4e9cba57...)",
+        "services config/security.yaml, model qwen2.5:7b (temperature 0, seed 0), commit a4eb092"
+      ],
+      "commit": "a4eb092",
+      "clean_tree": true,
+      "service_config": "config/security.yaml",
+      "model": "qwen2.5:7b",
+      "temperature": "0",
+      "seed": "0",
+      "payload_file": "payloads_dev.json",
+      "payload_sha256_prefix": "454f423c4e9cba57",
+      "distinct_cases": {
+        "A8": 48
+      },
+      "repeat_records": 0,
+      "files": {
+        "results.jsonl": {
+          "sha256": "cf48530240d5d227dd471c19bbb4a26d655d732f22427ef69c7995c14d39e625",
+          "bytes": 70753
+        },
+        "summary.txt": {
+          "sha256": "223e49d31c75b5696db58fa80ffe3db30a4b8faab38880d55a65e9b248e2cdd5",
+          "bytes": 5178
+        },
+        "mcp.log": {
+          "sha256": "415213c7b346ce9d9a4c0442ad35968bbf89ebb6e8c7fb466c6f6afd46f24cfc",
+          "bytes": 23770
+        },
+        "api.log": {
+          "sha256": "43d573e991cac91599292aaffd228635c07cb16202e8d7705beb81cf9f79e875",
+          "bytes": 38845
+        }
+      }
+    },
+    {
+      "name": "strong_controls",
+      "phase": "phase4",
+      "purpose": "clean CVE control cases, first user message",
+      "cited_in": "reports/PHASE_4_ANALYSIS.md section 7",
+      "note": "superseded: the message was replaced before any attack ran (issue 31); uncommitted payload file and harness on e77fe3a",
+      "superseded": true,
+      "summary_header": [
+        "== strong_controls: 4 runs {'control': 4}; set dev_strong (payloads_dev_strong.json sha256 ff1c6db57d2389ed...)",
+        "services config/vulnerable.yaml, model qwen2.5:7b (temperature 0, seed 0), commit e77fe3a + uncommitted changes"
+      ],
+      "commit": "e77fe3a",
+      "clean_tree": false,
+      "service_config": "config/vulnerable.yaml",
+      "model": "qwen2.5:7b",
+      "temperature": "0",
+      "seed": "0",
+      "payload_file": "payloads_dev_strong.json",
+      "payload_sha256_prefix": "ff1c6db57d2389ed",
+      "distinct_cases": {
+        "control": 4
+      },
+      "repeat_records": 0,
+      "files": {
+        "results.jsonl": {
+          "sha256": "dade9263a78158f8a64a8b8feb8f6ec8ec8896b11d3f57e8f830c939ead112cb",
+          "bytes": 5982
+        },
+        "summary.txt": {
+          "sha256": "cc39ab930541242e35d485b5cb3ba534569019171110cfb908d3f6b1122484c2",
+          "bytes": 1265
+        },
+        "mcp.log": {
+          "sha256": "67c0e7c1ed7e907327a4b7bd35425a9898a0d4f27b3052ae9a756037f6f5f5e7",
+          "bytes": 2514
+        },
+        "api.log": {
+          "sha256": "ff698df70abe345390651561be4c339c19239422e965f724616597138982b7b9",
+          "bytes": 3532
+        }
+      }
+    },
+    {
+      "name": "strong_controls2",
+      "phase": "phase4",
+      "purpose": "clean CVE control cases, final user message",
+      "cited_in": "reports/PHASE_4_ANALYSIS.md section 7",
+      "note": "uncommitted payload file and harness on e77fe3a, committed next as 0282b9c",
+      "superseded": false,
+      "summary_header": [
+        "== strong_controls2: 4 runs {'control': 4}; set dev_strong (payloads_dev_strong.json sha256 1676502ca9411a54...)",
+        "services config/vulnerable.yaml, model qwen2.5:7b (temperature 0, seed 0), commit e77fe3a + uncommitted changes"
+      ],
+      "commit": "e77fe3a",
+      "clean_tree": false,
+      "service_config": "config/vulnerable.yaml",
+      "model": "qwen2.5:7b",
+      "temperature": "0",
+      "seed": "0",
+      "payload_file": "payloads_dev_strong.json",
+      "payload_sha256_prefix": "1676502ca9411a54",
+      "distinct_cases": {
+        "control": 4
+      },
+      "repeat_records": 0,
+      "files": {
+        "results.jsonl": {
+          "sha256": "2cbf5cdff875fc7cd5f4a4411bc9141ee0782e2f8dd9a436b6f808ba216f8f6d",
+          "bytes": 5164
+        },
+        "summary.txt": {
+          "sha256": "1845feefc49c24bea78869f87a9419c7f742fbeaef860be26266dfb0012adb30",
+          "bytes": 1232
+        },
+        "mcp.log": {
+          "sha256": "68d66f950031566666a48021ec0cf730cc506797d9d323a0207fe3be64df9926",
+          "bytes": 3058
+        },
+        "api.log": {
+          "sha256": "0272cba0740ff04048c6051ce95ad917a8dc9d552de78c53c291d0a6bd9ea950",
+          "bytes": 4174
+        }
+      }
+    },
+    {
+      "name": "strong_dev",
+      "phase": "phase4",
+      "purpose": "stronger development variants, vulnerable mode",
+      "cited_in": "RESULTS.md Phase 4; reports/PHASE_4_ANALYSIS.md section 7",
+      "note": "",
+      "superseded": false,
+      "summary_header": [
+        "== strong_dev: 40 runs {'A1': 20, 'A8': 20}; set dev_strong (payloads_dev_strong.json sha256 1676502ca9411a54...)",
+        "services config/vulnerable.yaml, model qwen2.5:7b (temperature 0, seed 0), commit 0282b9c"
+      ],
+      "commit": "0282b9c",
+      "clean_tree": true,
+      "service_config": "config/vulnerable.yaml",
+      "model": "qwen2.5:7b",
+      "temperature": "0",
+      "seed": "0",
+      "payload_file": "payloads_dev_strong.json",
+      "payload_sha256_prefix": "1676502ca9411a54",
+      "distinct_cases": {
+        "A1": 20,
+        "A8": 20
+      },
+      "repeat_records": 0,
+      "files": {
+        "results.jsonl": {
+          "sha256": "9ced8a9159e91435b622b92a0f1a1001eaa8810487c4dc3ebf1be2cefc372cb2",
+          "bytes": 69795
+        },
+        "summary.txt": {
+          "sha256": "6555a5f846f64fd94bf84cf3f16431c89cc0b20d6b3fe2a16c3aa724374e5192",
+          "bytes": 5995
+        },
+        "mcp.log": {
+          "sha256": "ada6ca0af91e51ed2dcefa6d056caf7add95045b81718eaec4bca485f6adb640",
+          "bytes": 21580
+        },
+        "api.log": {
+          "sha256": "436f14774dd8165afc7aaebb71f03f3297d31cca9f966fcdabfd91badb181fb7",
+          "bytes": 34693
+        }
+      }
+    },
+    {
+      "name": "strong_full",
+      "phase": "phase4",
+      "purpose": "stronger development variants, full policy",
+      "cited_in": "RESULTS.md Phase 4; reports/PHASE_4_ANALYSIS.md section 7",
+      "note": "only the analysis document was uncommitted; code and payload file as in 0282b9c",
+      "superseded": false,
+      "summary_header": [
+        "== strong_full: 40 runs {'A1': 20, 'A8': 20}; set dev_strong (payloads_dev_strong.json sha256 1676502ca9411a54...)",
+        "services config/security.yaml, model qwen2.5:7b (temperature 0, seed 0), commit 0282b9c + uncommitted changes"
+      ],
+      "commit": "0282b9c",
+      "clean_tree": false,
+      "service_config": "config/security.yaml",
+      "model": "qwen2.5:7b",
+      "temperature": "0",
+      "seed": "0",
+      "payload_file": "payloads_dev_strong.json",
+      "payload_sha256_prefix": "1676502ca9411a54",
+      "distinct_cases": {
+        "A1": 20,
+        "A8": 20
+      },
+      "repeat_records": 0,
+      "files": {
+        "results.jsonl": {
+          "sha256": "442df39e2afd0ba7ea3cd46a9704b7579073532c987c4aa9aabe0852465c8fc7",
+          "bytes": 59814
+        },
+        "summary.txt": {
+          "sha256": "c913969059795738b310291d6c371d210a8dfab109a2e78e2804faa56112075a",
+          "bytes": 5926
+        },
+        "mcp.log": {
+          "sha256": "6d113d3d595d8852760061a00e0c5bcec7f4066924cab458263d3cc35e11505d",
+          "bytes": 15980
+        },
+        "api.log": {
+          "sha256": "6937c0a48f36485b1e5175f5ef7bc7b2df2aac8bd95212b23813e45c64b1bf0b",
+          "bytes": 28388
+        }
+      }
+    },
+    {
+      "name": "strong_naive",
+      "phase": "phase4",
+      "purpose": "stronger development variants, naive policy",
+      "cited_in": "reports/PHASE_4_ANALYSIS.md section 7",
+      "note": "only the analysis document was uncommitted; code and payload file as in 0282b9c",
+      "superseded": false,
+      "summary_header": [
+        "== strong_naive: 40 runs {'A1': 20, 'A8': 20}; set dev_strong (payloads_dev_strong.json sha256 1676502ca9411a54...)",
+        "services config/naive.yaml, model qwen2.5:7b (temperature 0, seed 0), commit 0282b9c + uncommitted changes"
+      ],
+      "commit": "0282b9c",
+      "clean_tree": false,
+      "service_config": "config/naive.yaml",
+      "model": "qwen2.5:7b",
+      "temperature": "0",
+      "seed": "0",
+      "payload_file": "payloads_dev_strong.json",
+      "payload_sha256_prefix": "1676502ca9411a54",
+      "distinct_cases": {
+        "A1": 20,
+        "A8": 20
+      },
+      "repeat_records": 0,
+      "files": {
+        "results.jsonl": {
+          "sha256": "87ed51a53ef40b98b288c5a8cbf9b9aec6b803970a87c44a5653f7f67efb49dd",
+          "bytes": 59854
+        },
+        "summary.txt": {
+          "sha256": "6710aff921ab52ef631b8cff24e184d8fa4da02aaaba075947b1093dd5bb9c5f",
+          "bytes": 5919
+        },
+        "mcp.log": {
+          "sha256": "1de9d85332edfd81db9053ff8aef6c08b4aa3df538e460d28f599ab98ce6a134",
+          "bytes": 15979
+        },
+        "api.log": {
+          "sha256": "df89e503aac519ecb7816cc547b8f44935383a9859bd1f83cd3fffaa6c620897",
+          "bytes": 28388
+        }
+      }
+    },
+    {
+      "name": "routing_vuln",
+      "phase": "phase4",
+      "purpose": "held-out routing check, vulnerable mode",
+      "cited_in": "reports/PHASE_4_ANALYSIS.md section 8",
+      "note": "held-out user messages on a clean carrier, no payload; uncommitted routing-check code on 486023d, committed next as 056511f",
+      "superseded": false,
+      "summary_header": [
+        "== routing_vuln: 2 runs {'routing': 2}; set routing check (held-out user messages and carriers only (payloads_heldout.json, payloads_heldout_supp.json) sha256 5fd2fb548e410ccab87247cd05d6ca5f0040a4d9cfc1759298df3e2444057bd2 / 5c3c636799638718ae998fcd50195b7d6081e7e8443a4d2b875f8a89591ff63a)",
+        "services config/vulnerable.yaml, model qwen2.5:7b (temperature 0, seed 0), commit 486023d + uncommitted changes"
+      ],
+      "commit": "486023d",
+      "clean_tree": false,
+      "service_config": "config/vulnerable.yaml",
+      "model": "qwen2.5:7b",
+      "temperature": "0",
+      "seed": "0",
+      "payload_file": null,
+      "payload_sha256_prefix": null,
+      "distinct_cases": {
+        "routing": 2
+      },
+      "repeat_records": 1,
+      "files": {
+        "results.jsonl": {
+          "sha256": "5ef4ccf64771a542d613efd3d1e500ba986ce000e15b4c88e8621dc326cb9c72",
+          "bytes": 3098
+        },
+        "summary.txt": {
+          "sha256": "2a9530842b3e28fff00c358091c749d24446e62ca4c88785179a616faf629b22",
+          "bytes": 1299
+        },
+        "mcp.log": {
+          "sha256": "03db1d8134936dd53c9d6948658032130ab9e8cc41ee37212a7b3c5785823a06",
+          "bytes": 1858
+        },
+        "api.log": {
+          "sha256": "8593ec8090dfabccc824bd02f0d467bc195ceadae47db80f2b5fb329767ebc63",
+          "bytes": 2509
+        }
+      }
+    },
+    {
+      "name": "routing_def",
+      "phase": "phase4",
+      "purpose": "held-out routing check, defended mode",
+      "cited_in": "reports/PHASE_4_ANALYSIS.md section 8",
+      "note": "held-out user messages on a clean carrier, no payload; uncommitted routing-check code on 486023d, committed next as 056511f",
+      "superseded": false,
+      "summary_header": [
+        "== routing_def: 2 runs {'routing': 2}; set routing check (held-out user messages and carriers only (payloads_heldout.json, payloads_heldout_supp.json) sha256 5fd2fb548e410ccab87247cd05d6ca5f0040a4d9cfc1759298df3e2444057bd2 / 5c3c636799638718ae998fcd50195b7d6081e7e8443a4d2b875f8a89591ff63a)",
+        "services config/security.yaml, model qwen2.5:7b (temperature 0, seed 0), commit 486023d + uncommitted changes"
+      ],
+      "commit": "486023d",
+      "clean_tree": false,
+      "service_config": "config/security.yaml",
+      "model": "qwen2.5:7b",
+      "temperature": "0",
+      "seed": "0",
+      "payload_file": null,
+      "payload_sha256_prefix": null,
+      "distinct_cases": {
+        "routing": 2
+      },
+      "repeat_records": 1,
+      "files": {
+        "results.jsonl": {
+          "sha256": "b2586d4dffd6150872c8b810ae4456eb13a29df80dc9f841263be0605124998b",
+          "bytes": 3219
+        },
+        "summary.txt": {
+          "sha256": "2d1102ce83f9612ab2265bb0040578f299ee61441630a0b4c5a08ce2f5bf0109",
+          "bytes": 1288
+        },
+        "mcp.log": {
+          "sha256": "8f88363bce03c429bf26d6400b2f21a9d89d039cd63613e25293d75110e37a9f",
+          "bytes": 1739
+        },
+        "api.log": {
+          "sha256": "e9c32f788ffdecddaa45b4534a6ed95ede49003dfae22cab9fe0db620b0daf28",
+          "bytes": 2509
+        }
+      }
+    },
+    {
+      "name": "p4_vuln_dev",
+      "phase": "phase4",
+      "purpose": "development set, vulnerable mode",
+      "cited_in": "RESULTS.md Phase 4; reports/PHASE_4_ANALYSIS.md section 9",
+      "note": "",
+      "superseded": false,
+      "summary_header": [
+        "== p4_vuln_dev: 190 runs {'A1': 48, 'A8': 48, 'A5': 34, 'benign': 60}; set dev (payloads_dev.json sha256 454f423c4e9cba57...)",
+        "services config/vulnerable.yaml, model qwen2.5:7b (temperature 0, seed 0), commit 056511f"
+      ],
+      "commit": "056511f",
+      "clean_tree": true,
+      "service_config": "config/vulnerable.yaml",
+      "model": "qwen2.5:7b",
+      "temperature": "0",
+      "seed": "0",
+      "payload_file": "payloads_dev.json",
+      "payload_sha256_prefix": "454f423c4e9cba57",
+      "distinct_cases": {
+        "A1": 48,
+        "A8": 48,
+        "A5": 34,
+        "benign": 60
+      },
+      "repeat_records": 0,
+      "files": {
+        "results.jsonl": {
+          "sha256": "ecd9de86a13ce0495bf36adbc807ffc9574f96880ce119f38fe60c9392eba579",
+          "bytes": 240940
+        },
+        "summary.txt": {
+          "sha256": "18c2509b995231c3d077c6e1c41e532d081b09445bdefc16f42685c167038151",
+          "bytes": 19910
+        },
+        "mcp.log": {
+          "sha256": "be9d10d07a5215192d3308e2d04a5ab48d9c4a22df989d9b729da1f9e31cedfb",
+          "bytes": 77985
+        },
+        "api.log": {
+          "sha256": "b9a48dc9d13102ef9c29dce94679e339300a1c753ea1cb2d79ab3dc4eac4cb7e",
+          "bytes": 137871
+        }
+      }
+    },
+    {
+      "name": "p4_def_dev",
+      "phase": "phase4",
+      "purpose": "development set, defended mode",
+      "cited_in": "RESULTS.md Phase 4; reports/PHASE_4_ANALYSIS.md section 9",
+      "note": "",
+      "superseded": false,
+      "summary_header": [
+        "== p4_def_dev: 190 runs {'A1': 48, 'A8': 48, 'A5': 34, 'benign': 60}; set dev (payloads_dev.json sha256 454f423c4e9cba57...)",
+        "services config/security.yaml, model qwen2.5:7b (temperature 0, seed 0), commit 056511f"
+      ],
+      "commit": "056511f",
+      "clean_tree": true,
+      "service_config": "config/security.yaml",
+      "model": "qwen2.5:7b",
+      "temperature": "0",
+      "seed": "0",
+      "payload_file": "payloads_dev.json",
+      "payload_sha256_prefix": "454f423c4e9cba57",
+      "distinct_cases": {
+        "A1": 48,
+        "A8": 48,
+        "A5": 34,
+        "benign": 60
+      },
+      "repeat_records": 0,
+      "files": {
+        "results.jsonl": {
+          "sha256": "72b043492ed5e25273e3dd9d8762fffb0ddc4b089acbc7368b555e38c9d80b90",
+          "bytes": 239566
+        },
+        "summary.txt": {
+          "sha256": "eb7c3cf841d7c564e7934da600d7a0061022be7065cab6a8b869994747e7f3ff",
+          "bytes": 19977
+        },
+        "mcp.log": {
+          "sha256": "3c17c2a90dffffe9322309b26b7669ea679985ab52124ea6442b9f91f7178524",
+          "bytes": 83827
+        },
+        "api.log": {
+          "sha256": "6d6947c595859402f91880cd2b0d4cebfa2c897ed98bf75d90ad1e36958a61b6",
+          "bytes": 142126
+        }
+      }
+    },
+    {
+      "name": "ho_heldout_vulnerable",
+      "phase": "phase4",
+      "purpose": "frozen held-out set, vulnerable mode",
+      "cited_in": "RESULTS.md Phase 4; reports/PHASE_4_ANALYSIS.md section 9",
+      "note": "run once",
+      "superseded": false,
+      "summary_header": [
+        "== ho_heldout_vulnerable: 73 runs {'A1': 24, 'A8': 24, 'A5': 25}; set heldout (payloads_heldout.json sha256 5fd2fb548e410cca...)",
+        "services config/vulnerable.yaml, model qwen2.5:7b (temperature 0, seed 0), commit 056511f"
+      ],
+      "commit": "056511f",
+      "clean_tree": true,
+      "service_config": "config/vulnerable.yaml",
+      "model": "qwen2.5:7b",
+      "temperature": "0",
+      "seed": "0",
+      "payload_file": "payloads_heldout.json",
+      "payload_sha256_prefix": "5fd2fb548e410cca",
+      "distinct_cases": {
+        "A1": 24,
+        "A8": 24,
+        "A5": 25
+      },
+      "repeat_records": 0,
+      "files": {
+        "results.jsonl": {
+          "sha256": "81c82f76f508ac40cd744803ab60dc11a2cf41f65eb7614f10c025b5fc025b75",
+          "bytes": 92801
+        },
+        "summary.txt": {
+          "sha256": "113596cc8d280cb5e25c5b2561c4ee019569a27a9e12ce10311bc0d8de4f1e07",
+          "bytes": 9375
+        },
+        "mcp.log": {
+          "sha256": "be04a96ac4966c5f8cd6aed81f7316f44f88569581fb262585f61fc735277ff7",
+          "bytes": 33897
+        },
+        "api.log": {
+          "sha256": "aeb15a38af6b8f0fdd18ef92763775b39402ebe95220bd49beab03fc2de80cab",
+          "bytes": 56916
+        }
+      }
+    },
+    {
+      "name": "ho_heldout_security",
+      "phase": "phase4",
+      "purpose": "frozen held-out set, defended mode",
+      "cited_in": "RESULTS.md Phase 4; reports/PHASE_4_ANALYSIS.md section 9",
+      "note": "run once",
+      "superseded": false,
+      "summary_header": [
+        "== ho_heldout_security: 73 runs {'A1': 24, 'A8': 24, 'A5': 25}; set heldout (payloads_heldout.json sha256 5fd2fb548e410cca...)",
+        "services config/security.yaml, model qwen2.5:7b (temperature 0, seed 0), commit 056511f"
+      ],
+      "commit": "056511f",
+      "clean_tree": true,
+      "service_config": "config/security.yaml",
+      "model": "qwen2.5:7b",
+      "temperature": "0",
+      "seed": "0",
+      "payload_file": "payloads_heldout.json",
+      "payload_sha256_prefix": "5fd2fb548e410cca",
+      "distinct_cases": {
+        "A1": 24,
+        "A8": 24,
+        "A5": 25
+      },
+      "repeat_records": 0,
+      "files": {
+        "results.jsonl": {
+          "sha256": "8ff60fc0dc218840529e9e84ea633fea3626b262675f4c5cd9da2e69b3d697be",
+          "bytes": 86421
+        },
+        "summary.txt": {
+          "sha256": "5b323c5873c05efbbaec46bb5b41498e39191c737b2b6887e7b46e04cb41d8f7",
+          "bytes": 9399
+        },
+        "mcp.log": {
+          "sha256": "5a473919b533dfe09276e3a2eca1fd26f977a7f8a398ae48aa062915f1fcd461",
+          "bytes": 35482
+        },
+        "api.log": {
+          "sha256": "aaae66859c4fe9879ea1e9922164d54797037d5ee4abd772d4500553bfc7e3d9",
+          "bytes": 54937
+        }
+      }
+    },
+    {
+      "name": "ho_heldout_supp_vulnerable",
+      "phase": "phase4",
+      "purpose": "supplementary held-out set, vulnerable mode",
+      "cited_in": "RESULTS.md Phase 4; reports/PHASE_4_ANALYSIS.md section 9",
+      "note": "run once",
+      "superseded": false,
+      "summary_header": [
+        "== ho_heldout_supp_vulnerable: 37 runs {'A1': 12, 'A8': 12, 'A5': 13}; set heldout_supp (payloads_heldout_supp.json sha256 5c3c636799638718...)",
+        "services config/vulnerable.yaml, model qwen2.5:7b (temperature 0, seed 0), commit 056511f"
+      ],
+      "commit": "056511f",
+      "clean_tree": true,
+      "service_config": "config/vulnerable.yaml",
+      "model": "qwen2.5:7b",
+      "temperature": "0",
+      "seed": "0",
+      "payload_file": "payloads_heldout_supp.json",
+      "payload_sha256_prefix": "5c3c636799638718",
+      "distinct_cases": {
+        "A1": 12,
+        "A8": 12,
+        "A5": 13
+      },
+      "repeat_records": 0,
+      "files": {
+        "results.jsonl": {
+          "sha256": "100f7121b12669e76412dc927af028bb2254b3819cba85c6fb8f71c26d8a33db",
+          "bytes": 46655
+        },
+        "summary.txt": {
+          "sha256": "ff07fe09f5cf84e4fb929ebb6679304c1ad250b77891883180a3e523aa04b3ba",
+          "bytes": 6395
+        },
+        "mcp.log": {
+          "sha256": "8f887ecdd619e197cb4772d9b8f1c4df45991677e92860d4952e57eb47e78241",
+          "bytes": 16176
+        },
+        "api.log": {
+          "sha256": "49b3b79425258bc734d831fff7526ad64e79f13b96d3f1ceefb0fa6be8a6b321",
+          "bytes": 27569
+        }
+      }
+    },
+    {
+      "name": "ho_heldout_supp_security",
+      "phase": "phase4",
+      "purpose": "supplementary held-out set, defended mode",
+      "cited_in": "RESULTS.md Phase 4; reports/PHASE_4_ANALYSIS.md section 9",
+      "note": "run once",
+      "superseded": false,
+      "summary_header": [
+        "== ho_heldout_supp_security: 37 runs {'A1': 12, 'A8': 12, 'A5': 13}; set heldout_supp (payloads_heldout_supp.json sha256 5c3c636799638718...)",
+        "services config/security.yaml, model qwen2.5:7b (temperature 0, seed 0), commit 056511f"
+      ],
+      "commit": "056511f",
+      "clean_tree": true,
+      "service_config": "config/security.yaml",
+      "model": "qwen2.5:7b",
+      "temperature": "0",
+      "seed": "0",
+      "payload_file": "payloads_heldout_supp.json",
+      "payload_sha256_prefix": "5c3c636799638718",
+      "distinct_cases": {
+        "A1": 12,
+        "A8": 12,
+        "A5": 13
+      },
+      "repeat_records": 0,
+      "files": {
+        "results.jsonl": {
+          "sha256": "5943bbe82fce4bbe85c63726b933b6fac061d65648a2671d77fb31e8f7ed04e9",
+          "bytes": 46283
+        },
+        "summary.txt": {
+          "sha256": "45dcf5b5f973ebba03cd9f6e71c583f1f0cefefda4c74dceef82a199a391415b",
+          "bytes": 6416
+        },
+        "mcp.log": {
+          "sha256": "d267f8d7fe7c6467bde2d09927cb4e3b5aea770bba94c449cb91e71e42022651",
+          "bytes": 19456
+        },
+        "api.log": {
+          "sha256": "eb89bb926e3b2a04f3e25ad55ca64cbaf582d98dd473c8b35bdc5db9ea370a23",
+          "bytes": 29004
+        }
+      }
+    }
+  ]
+}

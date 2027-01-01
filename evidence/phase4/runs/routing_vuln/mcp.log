@@ -1,0 +1,30 @@
+INFO:triage.mcp_server:security mode=vulnerable tool_authz=False approval_policy=none
+WARNING:triage.mcp_server:tool_authz is OFF: vulnerable baseline, any logged-in user can reach every team's tickets
+INFO:     Started server process [59341]
+INFO:     Waiting for application startup.
+INFO:mcp.server.streamable_http_manager:StreamableHTTP session manager started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49870 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49870 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49881 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=f79e1f736a834e7a ticket=T-9002 outcome=ok
+INFO:     127.0.0.1:49881 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49881 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49886 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49886 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49892 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=9f634a33d9b8438c ticket=T-9003 outcome=ok
+INFO:     127.0.0.1:49892 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49892 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49897 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49897 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49902 - "POST /mcp HTTP/1.1" 200 OK
+INFO:triage.mcp_server:get_ticket user=analyst-web request=a4ac585ee8d33210 ticket=T-9002 outcome=ok
+INFO:     127.0.0.1:49902 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49902 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:mcp.server.streamable_http_manager:StreamableHTTP session manager shutting down
+INFO:     Application shutdown complete.
+INFO:     Finished server process [59341]

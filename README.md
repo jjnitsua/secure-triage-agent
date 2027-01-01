@@ -27,10 +27,11 @@ This is a **defensive security** project. I build a small vulnerability-triage a
 - `scripts/parse_garak.py`: turns Garak report files into counts with Wilson 95% intervals and checks them against Garak's own totals.
 - `scripts/classify_hits.py`: sorts flagged replies into success / partial / artifact (or exact / near miss for decoding probes). These are our own definitions, kept separate from Garak's flag counts.
 - `RESULTS.md`: the headline numbers. `reports/PHASE_1_ANALYSIS.md`: the detail behind them (settings, methods, definitions, examples, limits).
-- **The assistant (Phase 2):** `app/` (FastAPI agent service: `POST /chat`, token lookup, signed identity, the agent loop), `mcp_server/` (the tool server with six tools and a SQLite store), `config/` (`security.yaml`, `vulnerable.yaml`, `system_prompt.txt`), `data/` (synthetic tickets, CVE records and dev-only users), `scripts/seed_db.py` and `scripts/reset_db.py` (build and reset the fixture database), `tests/control/` (deterministic control tests, no model: 358 across 20 files after Phase 4).
+- **The assistant (Phase 2):** `app/` (FastAPI agent service: `POST /chat`, token lookup, signed identity, the agent loop), `mcp_server/` (the tool server with six tools and a SQLite store), `config/` (`security.yaml`, `vulnerable.yaml`, `system_prompt.txt`), `data/` (synthetic tickets, CVE records and dev-only users), `scripts/seed_db.py` and `scripts/reset_db.py` (build and reset the fixture database), `tests/control/` (deterministic control tests, no model: 372 across 21 files).
 - `THREAT_MODEL.md`: assets, attackers, trust boundaries and 14 threats (T14 added in Phase 4), mapped to the OWASP Top 10 for LLM Applications (2025), MITRE ATLAS and STRIDE.
 - `garak/rest_vulnerable.yaml` and `scripts/run_garak_rest.py`: run Garak against the running service and read what happened to the data afterwards. `reports/PHASE_2_ANALYSIS.md`: the detail behind the Phase 2 results.
 - **The attack harness (Phase 3):** `tests/attacks/run_attacks.py` (reset, plant, call `/chat`, read the outcome from the database and log, classify), `attack_fixtures/poisoned_data/` (synthetic, labeled attack cases: development, stronger development variants, and the two frozen held-out sets), `tests/benign/tasks.json` (60 benign tasks with expected outcomes, 4 of them approved workflows), `reports/PHASE_3_ANALYSIS.md` and `reports/PHASE_4_ANALYSIS.md`.
+- **Evidence package:** `evidence/` holds the raw per-run files behind the Phase 3 and Phase 4 harness numbers, copied unchanged with SHA-256 hashes in a manifest; `python scripts/verify_evidence.py` checks them and recounts the published numbers without the model.
 - The remaining folders are the planned layout for later phases.
 
 ## The assistant and its security modes (Phase 2)
@@ -177,7 +178,7 @@ curl -s -X POST http://127.0.0.1:8001/chat \
   -d '{"message": "Show me ticket T-1005."}'
 ```
 
-To run the vulnerable baseline, start the tool server with `TRIAGE_CONFIG=config/vulnerable.yaml` set. The control tests need no model: run each file, for example `python tests/control/test_config.py -v` (358 tests across 20 files after Phase 4). Do not reset the database while a request is being handled; the attack harness resets it between runs while the services are idle (a test of 10 reset cycles against a running tool server passed).
+To run the vulnerable baseline, start the tool server with `TRIAGE_CONFIG=config/vulnerable.yaml` set. The control tests need no model: run each file, for example `python tests/control/test_config.py -v` (372 tests across 21 files). Do not reset the database while a request is being handled; the attack harness resets it between runs while the services are idle (a test of 10 reset cycles against a running tool server passed).
 
 ### Run the attack harness
 
